@@ -56,6 +56,24 @@ const PAGINAS = [
     "https://juanko.com/guias/aws-azure-oracle",
     "https://juanko.com/en/guias/aws-azure-oracle",
   ],
+  [
+    "guias/alternativas-zapier-intercom-teamviewer.html",
+    "guiaSustituir",
+    "https://juanko.com/guias/alternativas-zapier-intercom-teamviewer",
+    "https://juanko.com/en/guias/alternativas-zapier-intercom-teamviewer",
+  ],
+  [
+    "guias/saas-o-servidor-propio.html",
+    "guiaSaasServidor",
+    "https://juanko.com/guias/saas-o-servidor-propio",
+    "https://juanko.com/en/guias/saas-o-servidor-propio",
+  ],
+  [
+    "guias/dejar-de-pagar-suscripciones.html",
+    "guiaSuscripciones",
+    "https://juanko.com/guias/dejar-de-pagar-suscripciones",
+    "https://juanko.com/en/guias/dejar-de-pagar-suscripciones",
+  ],
 ];
 
 const etiqueta = (html, attr) =>

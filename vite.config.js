@@ -148,6 +148,15 @@ const PAGINAS = [
   ["/guias", "guias.html"],
   ["/guias/oracle-vs-aws-gratis", "guias/oracle-vs-aws-gratis.html"],
   ["/guias/aws-azure-oracle", "guias/aws-azure-oracle.html"],
+  [
+    "/guias/alternativas-zapier-intercom-teamviewer",
+    "guias/alternativas-zapier-intercom-teamviewer.html",
+  ],
+  ["/guias/saas-o-servidor-propio", "guias/saas-o-servidor-propio.html"],
+  [
+    "/guias/dejar-de-pagar-suscripciones",
+    "guias/dejar-de-pagar-suscripciones.html",
+  ],
 ];
 
 /* Dónde queda la versión inglesa de cada página dentro de dist/. */
@@ -272,6 +281,18 @@ export default defineConfig({
       "guias/oracle-vs-aws-gratis.html"
     ),
     guiaNubes: resolve(import.meta.dirname, "guias/aws-azure-oracle.html"),
+    guiaSustituir: resolve(
+      import.meta.dirname,
+      "guias/alternativas-zapier-intercom-teamviewer.html"
+    ),
+    guiaSaasServidor: resolve(
+      import.meta.dirname,
+      "guias/saas-o-servidor-propio.html"
+    ),
+    guiaSuscripciones: resolve(
+      import.meta.dirname,
+      "guias/dejar-de-pagar-suscripciones.html"
+    ),
     notfound: resolve(import.meta.dirname, "404.html"),
   },
   build: {

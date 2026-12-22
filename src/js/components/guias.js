@@ -23,8 +23,10 @@ export function vive(raiz) {
   return () => io.disconnect();
 }
 
-export function lista(nivel = 2) {
+/* `cuantas` recorta la lista: la portada solo enseña las primeras. */
+export function lista(nivel = 2, cuantas = Infinity) {
   return `<ul class="guias-lista">${t("guias.items")
+    .slice(0, cuantas)
     .map(
       (g) => `
       <li class="guias-fila">

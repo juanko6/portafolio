@@ -451,8 +451,8 @@
     },
     "guias": {
       "title": "Guides to stop renting your software — Juan Gutiérrez",
-      "description": "Short guides to running your tools on your own server: which cloud to choose, what is really free and what the fine print says. With checked facts.",
-      "social": "Which cloud to choose, what is really free and what the fine print says."
+      "description": "Short guides to stop paying software fees: what replaces each tool, when your own server pays off and which cloud is really free. With checked facts.",
+      "social": "What replaces each tool, when your own server pays off and which cloud is really free."
     },
     "guiaOracleAws": {
       "title": "Oracle or AWS: which free tier really lasts?",
@@ -463,6 +463,21 @@
       "title": "AWS, Azure or Oracle: which cloud for a small business?",
       "description": "Which cloud suits a small business: starting credit, free server, outbound data and what happens when the free part ends on AWS, Azure and Oracle.",
       "social": "Credit, free server, outbound data and what happens when the free part ends."
+    },
+    "guiaSustituir": {
+      "title": "What can I replace Zapier, Intercom or TeamViewer with?",
+      "description": "n8n, Chatwoot and RustDesk: what each tool costs, what you lose on the free version and when switching is not worth it. Official prices, checked.",
+      "social": "n8n, Chatwoot and RustDesk: what they cost, what you lose and when not to switch."
+    },
+    "guiaSaasServidor": {
+      "title": "Pay for SaaS or run your own server?",
+      "description": "When to stay on free plans, how to work out how long they will last and when your own server pays off. With official limits and prices.",
+      "social": "How to work out how long free plans will last and when a server pays off."
+    },
+    "guiaSuscripciones": {
+      "title": "How do I stop paying for software subscriptions?",
+      "description": "Four steps to cut your software bill: get the full list, decide tool by tool, watch the renewal dates and change one at a time.",
+      "social": "Four steps: get the list, decide, watch the renewals and change one at a time."
     }
   },
   "legal": {
@@ -589,9 +604,24 @@
     "fin": "Which platforms does your website use?",
     "items": [
       {
+        "pagina": "guiaSustituir",
+        "q": "What can I replace Zapier, Intercom or TeamViewer with?",
+        "r": "With n8n, Chatwoot and RustDesk. No licence cost, in exchange for maintaining them."
+      },
+      {
+        "pagina": "guiaSaasServidor",
+        "q": "Pay for SaaS or run your own server?",
+        "r": "If free plans cover you, stay and work out how long they'll last. If you pay several fees, a server."
+      },
+      {
         "pagina": "guiaOracleAws",
         "q": "Oracle or AWS: which free tier really lasts?",
         "r": "Oracle. It doesn't expire and includes servers. The AWS one, for new accounts, is a six-month trial."
+      },
+      {
+        "pagina": "guiaSuscripciones",
+        "q": "How do I stop paying for software subscriptions?",
+        "r": "Make the list, cancel what nobody uses and change the rest one at a time."
       },
       {
         "pagina": "guiaNubes",

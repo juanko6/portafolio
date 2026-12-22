@@ -179,6 +179,7 @@
 }
 
 .guia__texto h2 {
+  font-variant-numeric: lining-nums;
   margin: 3.25rem 0 var(--space-4);
   font-family: var(--font-display);
   font-weight: 400;
@@ -196,6 +197,10 @@
 .guia__texto section > * + p,
 .guia__texto section > p + ul {
   margin-top: var(--space-4);
+}
+
+.guia__texto section > p + table {
+  margin-top: var(--space-5);
 }
 
 .guia__texto h2 + p {
@@ -352,6 +357,23 @@
   stroke: none;
 }
 
+.il-via {
+  opacity: 0.3;
+}
+
+.il-viaje {
+  stroke: var(--color-glow);
+  stroke-width: 6;
+  stroke-dasharray: 12 100;
+  stroke-dashoffset: -40;
+}
+
+.il-tacha {
+  stroke: var(--color-glow);
+  stroke-width: 6;
+  stroke-dasharray: 100;
+}
+
 .guias-fila__dibujo {
   padding: 0.9rem;
   background: var(--color-bg);
@@ -384,6 +406,24 @@
     animation: il-cae 2.4s linear calc(var(--r) * -2.4s) infinite;
   }
 
+  .il-cometa--recta {
+    animation-duration: 6s;
+  }
+
+  .il-viaje {
+    animation: il-viaja 2.7s linear calc(var(--i) * -0.9s) infinite;
+  }
+
+  .il-cuota {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: il-sube 6s ease-in-out calc(var(--i) * 0.35s) infinite;
+  }
+
+  .il-tacha {
+    animation: il-tacha 6s ease-in-out calc(var(--i) * 0.6s) infinite;
+  }
+
   .is-quieta .il * {
     animation-play-state: paused;
   }
@@ -398,6 +438,46 @@
 @keyframes il-corre {
   to {
     stroke-dashoffset: -100;
+  }
+}
+
+@keyframes il-viaja {
+  from {
+    stroke-dashoffset: 12;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes il-sube {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  80% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes il-tacha {
+  0%,
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  71% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  85%,
+  100% {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -470,14 +550,15 @@
 }
 
 .fig-meses,
-.fig-puntos {
+.fig-puntos,
+.fig-decision {
   padding: 1.6rem;
   color: var(--color-text);
   background: var(--color-bg);
   border-radius: 10px;
 }
 
-:is(.fig-meses, .fig-puntos) figcaption {
+:is(.fig-meses, .fig-puntos, .fig-decision) figcaption {
   color: #cbb9a7;
 }
 
@@ -543,6 +624,61 @@
   color: #b9a592;
 }
 
+/* Nombres más largos que los de las nubes, y una punta visible en el cero. */
+.fig-barras .fig-meses__fila {
+  grid-template-columns: 6.5rem minmax(0, 1fr) 5rem;
+}
+
+.fig-barras .fig-meses__barra {
+  min-width: 14px;
+}
+
+.fig-barras .fig-meses__eje {
+  margin-inline: calc(6.5rem + var(--space-4)) calc(5rem + var(--space-4));
+}
+
+.fig-barras__fila--destaca .fig-meses__barra {
+  background: var(--color-glow);
+}
+
+.guia__texto .fig-decision li {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  padding-block: 0.7rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(243, 236, 225, 0.16);
+}
+
+.fig-decision ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fig-decision__nombre {
+  background: linear-gradient(var(--color-glow), var(--color-glow)) 0 55% / 0
+    2px no-repeat;
+}
+
+.fig-decision .is-tacha .fig-decision__nombre {
+  color: #cbb9a7;
+  background-size: 100% 2px;
+}
+
+.fig-decision__que {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.fig-decision .is-cambia .fig-decision__que {
+  color: var(--color-glow);
+}
+
 .fig-puntos__malla {
   display: grid;
   grid-template-columns: repeat(20, minmax(0, 1fr));
@@ -579,6 +715,25 @@
     opacity: 0;
   }
 
+  .is-espera .is-tacha .fig-decision__nombre {
+    background-size: 0 2px;
+  }
+
+  .is-espera .fig-decision__que {
+    opacity: 0;
+  }
+
+  .is-visible .fig-decision__que {
+    opacity: 1;
+    transition: opacity 0.4s calc(var(--i) * 0.25s);
+  }
+
+  .is-visible .is-tacha .fig-decision__nombre {
+    background-size: 100% 2px;
+    transition: background-size 0.5s var(--ease-out)
+      calc(var(--i) * 0.25s + 0.2s);
+  }
+
   .is-visible .fig-meses__barra {
     transform: none;
     transition: transform 0.9s var(--ease-out);
@@ -604,9 +759,14 @@
 
   /* Sin JS nadie marca is-visible: el HTML del build se ve ya acabado. */
   #app[data-prerender] .is-espera :is(.fig-meses__barra, i, img),
-  #app[data-prerender] .is-espera .fig-meses__pista::after {
+  #app[data-prerender] .is-espera .fig-meses__pista::after,
+  #app[data-prerender] .is-espera .fig-decision__que {
     opacity: 1;
     transform: none;
+  }
+
+  #app[data-prerender] .is-espera .is-tacha .fig-decision__nombre {
+    background-size: 100% 2px;
   }
 
   .guia__captura.is-visible img {
@@ -629,7 +789,8 @@
   }
 
   .fig-meses,
-  .fig-puntos {
+  .fig-puntos,
+  .fig-decision {
     padding: 1.2rem;
   }
 
@@ -643,6 +804,14 @@
   .fig-puntos__malla {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+
+  .fig-barras .fig-meses__fila {
+    grid-template-columns: 1fr auto;
+  }
+
+  .fig-barras .fig-meses__eje {
+    margin-inline: 0 8px;
   }
 
   .fig-meses__pista {

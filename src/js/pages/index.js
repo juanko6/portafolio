@@ -313,7 +313,7 @@ const marcado = () => `
 <section class="sv-guias" aria-labelledby="sv-guias-titulo">
   <div class="sv-ancho">
     <h2 class="sv-h2" id="sv-guias-titulo">${t("guias.portada")}</h2>
-    ${lista(3)}
+    ${lista(3, 3)}
     <a class="guias__todas" href="${ruta("guias")}">${t("guias.todas")} <span aria-hidden="true">→</span></a>
   </div>
 </section>

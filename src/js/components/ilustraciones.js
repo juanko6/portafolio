@@ -41,7 +41,53 @@ const lluvia = (columnas, filas) =>
     )
     .join("");
 
+/* Factura con el borde de abajo en zigzag. */
+const FACTURA =
+  "M150 24H330V282L312 268L294 282L276 268L258 282L240 268L222 282L204 268L186 282L168 268L150 282Z";
+
 const DIBUJOS = {
+  /* Tres herramientas sueltas que acaban en un servidor propio. */
+  guiaSustituir: `
+    ${[60, 160, 260]
+      .map(
+        (y, i) => `
+    <path class="il-via" d="M112 ${y}C190 ${y} 190 160 280 160"/>
+    <path class="il-viaje" style="--i:${i}" pathLength="100" d="M112 ${y}C190 ${y} 190 160 280 160"/>
+    <rect x="32" y="${y - 38}" width="76" height="76" rx="12"/>`
+      )
+      .join("")}
+    <path d="M76 40L58 64H82L64 82"/>
+    <path d="M50 142H90V170H70L58 180V170H50Z"/>
+    <path d="M48 242H92V270H48ZM70 270V280M58 280H82"/>
+    ${servidor(290, 112, "il-oracle")}`,
+
+  /* Izquierda, cuotas que suben mes a mes. Derecha, el servidor de siempre. */
+  guiaSaasServidor: `
+    ${[34, 62, 96, 138, 190]
+      .map(
+        (h, i) =>
+          `<rect class="il-cuota" style="--i:${i}" x="${30 + i * 38}" y="${250 - h}" width="26" height="${h}" rx="4"/>`
+      )
+      .join("")}
+    <path d="M22 262H222"/>
+    ${servidor(280, 148, "il-oracle")}
+    <path class="il-suave" d="M272 262H440"/>
+    <path class="il-cometa il-cometa--recta" pathLength="100" d="M272 262H440"/>`,
+
+  /* La factura: las líneas que sobran se van tachando. */
+  guiaSuscripciones: `
+    <path d="${FACTURA}"/>
+    ${[70, 112, 154, 196]
+      .map((y) => `<path d="M174 ${y}H250M284 ${y}H306"/>`)
+      .join("")}
+    <path d="M174 238H214M270 238H306" stroke-width="5"/>
+    ${[70, 154, 196]
+      .map(
+        (y, i) =>
+          `<path class="il-tacha" style="--i:${i}" pathLength="100" d="M164 ${y + 5}L316 ${y - 5}"/>`
+      )
+      .join("")}`,
+
   /* Izquierda, Oracle: el infinito no para. Derecha, AWS: seis meses. */
   guiaOracleAws: `
     <path class="il-suave" d="${INFINITO}"/>
@@ -72,7 +118,13 @@ const DIBUJOS = {
 };
 
 /* Recorte de cada dibujo: misma proporción (3:2), ajustada a lo que ocupa. */
-const VISTA = { guiaOracleAws: "30 33 420 280", guiaNubes: "0 0 480 320" };
+const VISTA = {
+  guiaOracleAws: "30 33 420 280",
+  guiaNubes: "0 0 480 320",
+  guiaSustituir: "0 0 480 320",
+  guiaSaasServidor: "10 25 450 300",
+  guiaSuscripciones: "24 9 432 288",
+};
 
 export function dibujo(clave) {
   return `<svg class="il" viewBox="${VISTA[clave]}" aria-hidden="true" focusable="false">${DIBUJOS[clave]}</svg>`;

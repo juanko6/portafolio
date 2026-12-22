@@ -451,8 +451,8 @@
     },
     "guias": {
       "title": "Guías para dejar de alquilar software — Juan Gutiérrez",
-      "description": "Guías cortas para tener tus herramientas en un servidor propio: qué nube elegir, qué es gratis de verdad y qué letra pequeña tiene. Con datos comprobados.",
-      "social": "Qué nube elegir, qué es gratis de verdad y qué letra pequeña tiene."
+      "description": "Guías cortas para dejar de pagar cuotas de software: qué sustituye a cada herramienta, cuándo compensa un servidor y qué nube es gratis de verdad.",
+      "social": "Qué sustituye a cada herramienta, cuándo compensa un servidor y qué nube es gratis de verdad."
     },
     "guiaOracleAws": {
       "title": "Oracle o AWS: ¿qué capa gratuita dura de verdad?",
@@ -463,6 +463,21 @@
       "title": "AWS, Azure u Oracle: ¿qué nube para una empresa pequeña?",
       "description": "Qué nube le conviene a una empresa pequeña: crédito inicial, servidor gratis, datos de salida y qué pasa cuando se acaba lo gratuito en AWS, Azure y Oracle.",
       "social": "Crédito, servidor gratis, datos de salida y qué pasa cuando se acaba lo gratuito."
+    },
+    "guiaSustituir": {
+      "title": "¿Con qué sustituyo Zapier, Intercom o TeamViewer?",
+      "description": "n8n, Chatwoot y RustDesk: qué cuesta cada herramienta, qué pierdes con la versión gratuita y cuándo no te conviene cambiar. Precios oficiales comprobados.",
+      "social": "n8n, Chatwoot y RustDesk: qué cuestan, qué pierdes y cuándo no conviene cambiar."
+    },
+    "guiaSaasServidor": {
+      "title": "¿Pagar SaaS o montar un servidor propio?",
+      "description": "Cuándo quedarte en los planes gratuitos, cómo calcular cuánto te van a durar y cuándo compensa un servidor propio. Con límites y precios oficiales.",
+      "social": "Cómo calcular cuánto te durarán los planes gratuitos y cuándo compensa un servidor."
+    },
+    "guiaSuscripciones": {
+      "title": "¿Cómo dejo de pagar suscripciones de software?",
+      "description": "Cuatro pasos para bajar la factura de software: sacar la lista, decidir herramienta por herramienta, vigilar la renovación y cambiar de una en una.",
+      "social": "Cuatro pasos: sacar la lista, decidir, vigilar la renovación y cambiar de una en una."
     }
   },
   "legal": {
@@ -589,9 +604,24 @@
     "fin": "¿Qué plataformas usa tu web?",
     "items": [
       {
+        "pagina": "guiaSustituir",
+        "q": "¿Con qué sustituyo Zapier, Intercom o TeamViewer?",
+        "r": "Por n8n, Chatwoot y RustDesk. Sin coste de licencia, a cambio de mantenerlas."
+      },
+      {
+        "pagina": "guiaSaasServidor",
+        "q": "¿Pagar SaaS o montar un servidor propio?",
+        "r": "Si te bastan los planes gratuitos, quédate y calcula cuánto te durarán. Si pagas varias cuotas, servidor."
+      },
+      {
         "pagina": "guiaOracleAws",
         "q": "Oracle o AWS: ¿qué capa gratuita dura de verdad?",
         "r": "Oracle. No caduca e incluye servidores. La de AWS, en cuentas nuevas, es una prueba de seis meses."
+      },
+      {
+        "pagina": "guiaSuscripciones",
+        "q": "¿Cómo dejo de pagar suscripciones de software?",
+        "r": "Haz la lista, cancela lo que nadie usa y cambia el resto de una en una."
       },
       {
         "pagina": "guiaNubes",

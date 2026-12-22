@@ -17,11 +17,14 @@ const { main } = mount(document.querySelector("#app"), {
 });
 main.classList.add("guia");
 
+/* El espacio de «69 $» pasa a ser duro: la moneda no baja sola de línea. */
 const esc = (s) =>
-  String(s).replace(
-    /[&<>"]/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]
-  );
+  String(s)
+    .replace(/(\d) ([$€])/g, "$1\u00a0$2")
+    .replace(
+      /[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]
+    );
 
 /* **negrita** y [enlace](destino): una url, o la clave de otra guía. */
 const marcas = (s) =>
@@ -89,13 +92,42 @@ const puntos = ({ filas, pie }) => `
     <figcaption>${esc(pie)}</figcaption>
   </figure>`;
 
+/* Barras a escala de `max`. La cuarta casilla de una fila la destaca. */
+const barras = ({ filas, max, eje, pie }) => `
+  <figure class="guia__fig fig-meses fig-barras" data-entra>
+    ${filas
+      .map(
+        ([nombre, texto, n, destaca]) => `
+    <div class="fig-meses__fila${destaca ? " fig-barras__fila--destaca" : ""}">
+      <span class="fig-meses__nombre">${esc(nombre)}</span>
+      <span class="fig-meses__pista"><span class="fig-meses__barra" style="--ancho:${n / max}"></span></span>
+      <span class="fig-meses__texto">${esc(texto)}</span>
+    </div>`
+      )
+      .join("")}
+    ${eje ? `<div class="fig-meses__eje" aria-hidden="true">${eje.map((e) => `<span>${esc(e)}</span>`).join("")}</div>` : ""}
+    <figcaption>${esc(pie)}</figcaption>
+  </figure>`;
+
+/* La lista de suscripciones, revisada: lo cancelado se tacha. */
+const decision = ({ filas, pie }) => `
+  <figure class="guia__fig fig-decision" data-entra>
+    <ul>${filas
+      .map(
+        ([nombre, que, clase], i) => `
+      <li${clase ? ` class="is-${clase}"` : ""} style="--i:${i}"><span class="fig-decision__nombre">${esc(nombre)}</span> <span class="fig-decision__que">${esc(que)}</span></li>`
+      )
+      .join("")}</ul>
+    <figcaption>${esc(pie)}</figcaption>
+  </figure>`;
+
 const captura = ({ img, alt, pie }) => `
   <figure class="guia__fig guia__captura" data-entra>
     <img src="${img}" alt="${esc(alt)}" width="1119" height="700" loading="lazy" decoding="async" />
     <figcaption>${esc(pie)}</figcaption>
   </figure>`;
 
-const FIGURAS = { duracion, puntos, captura };
+const FIGURAS = { duracion, puntos, barras, decision, captura };
 
 const bloque = (b, titulo) => {
   if (b.fig) return FIGURAS[b.fig](b);

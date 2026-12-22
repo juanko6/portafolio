@@ -20,6 +20,9 @@ const PAGINAS = [
   "guias",
   "guiaOracleAws",
   "guiaNubes",
+  "guiaSustituir",
+  "guiaSaasServidor",
+  "guiaSuscripciones",
 ];
 const LOCALE = { es: "es_ES", en: "en_US" };
 
