@@ -20,3 +20,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+        env:
+          # El prerender abre las páginas con Chrome; en Ubuntu está aquí y no
+          # en /Applications, que es la ruta por defecto de vite.config.js.
+          CHROME: /usr/bin/google-chrome
