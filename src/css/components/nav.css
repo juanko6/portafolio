@@ -122,3 +122,259 @@
     flex: 1 0 100%;
   }
 }
+
+/* Menú — botón fijo a la derecha; el panel con Info, Work y el idioma se
+   despliega hacia la izquierda, pegado a él, como una sola cápsula. */
+
+.c-menu {
+  position: relative;
+  display: flex;
+  z-index: 5;
+}
+
+.c-menu__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 2.25rem;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--color-text);
+  background: var(--color-panel);
+  border: var(--border-subtle);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.c-menu__boton:hover {
+  color: var(--color-glow);
+}
+
+.c-menu__boton:focus-visible,
+.c-menu__op:focus-visible {
+  outline: 2px solid var(--color-glow);
+  outline-offset: 2px;
+}
+
+/* Dos rayas que se cruzan en una X al abrir. */
+.c-menu__icono {
+  position: relative;
+  width: 0.85rem;
+  height: 0.6rem;
+}
+
+.c-menu__icono::before,
+.c-menu__icono::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.c-menu__icono::before {
+  top: 0;
+}
+
+.c-menu__icono::after {
+  bottom: 0;
+}
+
+.c-menu.is-abierto .c-menu__icono::before {
+  top: 50%;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+
+.c-menu.is-abierto .c-menu__icono::after {
+  bottom: 50%;
+  translate: 0 50%;
+  rotate: -45deg;
+}
+
+/* Ancho 0fr → 1fr: crece hacia la izquierda sin medir nada en JS. */
+.c-menu__panel {
+  position: absolute;
+  top: 0;
+  right: calc(100% - 1.125rem);
+  width: max-content;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 0fr;
+  background: var(--color-panel);
+  border: var(--border-subtle);
+  border-right: 0;
+  border-radius: 999px 0 0 999px;
+  visibility: hidden;
+}
+
+.c-menu.is-abierto .c-menu__panel {
+  grid-template-columns: 1fr;
+  visibility: visible;
+}
+
+.c-menu.is-abierto .c-menu__boton {
+  border-left-color: transparent;
+  border-radius: 0 999px 999px 0;
+}
+
+.c-menu__ops {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 calc(var(--space-2) + 1.125rem) 0 var(--space-2);
+  white-space: nowrap;
+}
+
+.c-menu__op {
+  display: inline-flex;
+  align-items: center;
+  height: 1.65rem;
+  padding: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--color-text);
+  background: rgba(243, 236, 225, 0.08);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.c-menu__op:hover,
+.c-menu__op[aria-current] {
+  color: var(--color-bg);
+  background: var(--color-glow);
+}
+
+.c-menu__lang.c-lang {
+  border-radius: 999px;
+}
+
+.c-menu__lang .c-lang__btn {
+  padding-block: 0.4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .c-menu__panel {
+    transition:
+      grid-template-columns 420ms var(--ease-out),
+      visibility 0s linear 420ms;
+  }
+
+  .c-menu.is-abierto .c-menu__panel {
+    transition:
+      grid-template-columns 420ms var(--ease-out),
+      visibility 0s;
+  }
+
+  .c-menu__op,
+  .c-menu__lang {
+    opacity: 0;
+    translate: 0.6rem 0;
+    transition:
+      opacity 200ms var(--ease-out),
+      translate 200ms var(--ease-out);
+  }
+
+  /* Las opciones entran de derecha a izquierda, detrás del panel. */
+  .c-menu.is-abierto .c-menu__op,
+  .c-menu.is-abierto .c-menu__lang {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 320ms;
+  }
+
+  .c-menu.is-abierto .c-menu__lang {
+    transition-delay: 90ms;
+  }
+
+  .c-menu.is-abierto .c-menu__op:nth-child(3) {
+    transition-delay: 160ms;
+  }
+
+  .c-menu.is-abierto .c-menu__op:nth-child(2) {
+    transition-delay: 230ms;
+  }
+
+  .c-menu.is-abierto .c-menu__op:nth-child(1) {
+    transition-delay: 300ms;
+  }
+
+  .c-menu__icono::before,
+  .c-menu__icono::after {
+    transition:
+      rotate var(--duration) var(--ease-out),
+      top var(--duration) var(--ease-out),
+      bottom var(--duration) var(--ease-out),
+      translate var(--duration) var(--ease-out);
+  }
+}
+
+/* Pantalla ancha: el panel se queda abierto como barra de navegación, con el
+   mismo estilo de cápsula, y el botón sobra. La clase la pone nav.js. */
+.c-menu.is-fijo .c-menu__boton {
+  display: none;
+}
+
+.c-menu.is-fijo .c-menu__panel {
+  position: static;
+  height: auto;
+  grid-template-columns: 1fr;
+  visibility: visible;
+  border-right: var(--border-subtle);
+  border-radius: 999px;
+  transition: none;
+}
+
+.c-menu.is-fijo .c-menu__ops {
+  height: 2.25rem;
+  padding: 0 var(--space-2);
+}
+
+.c-menu.is-fijo :is(.c-menu__op, .c-menu__lang) {
+  opacity: 1;
+  translate: 0 0;
+  transition: none;
+}
+
+/* Móvil: con cuatro opciones el panel ya no cabe a la izquierda del botón
+   (en las páginas con Back se salía de la pantalla). Se abre debajo, pegado al
+   margen derecho de la cabecera. */
+@media (max-width: 30em) {
+  .c-nav {
+    position: relative;
+  }
+
+  .c-menu {
+    position: static;
+  }
+
+  .c-menu__panel {
+    top: calc(100% - var(--space-1));
+    right: var(--space-4);
+    z-index: 5;
+    height: 2.5rem;
+    border-right: var(--border-subtle);
+    border-radius: 999px;
+  }
+
+  .c-menu__ops {
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+  }
+
+  .c-menu.is-abierto .c-menu__boton {
+    border-left-color: rgba(243, 236, 225, 0.16);
+    border-radius: 999px;
+  }
+}

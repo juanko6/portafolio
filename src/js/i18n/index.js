@@ -25,14 +25,18 @@ function writeStored(lang) {
   }
 }
 
-/* T8.2 — `?lang=en` fija el idioma en la carga, por delante de lo guardado.
-   Sirve para compartir un enlace en un idioma concreto, y es lo que usa
-   `npm run cv:pdf` para imprimir el CV en cada idioma sin depender del
-   localStorage del navegador que genera el PDF. */
+/* El idioma lo dice la URL. El inglés vive bajo /en/ (/en/, /en/info…) y
+   todo lo demás es español: cada idioma tiene su dirección, que es lo que
+   indexan los buscadores y lo que se comparte. `?lang=en` manda sobre la ruta:
+   lo usan `npm run cv:pdf` y el prerenderizado del build para pintar el
+   inglés sobre los .html. Sin `location` (tests) vale lo guardado o el
+   español. */
 function readFromUrl() {
   try {
     if (typeof location === "undefined") return null;
-    return new URLSearchParams(location.search).get("lang");
+    const param = new URLSearchParams(location.search).get("lang");
+    if (param && DICTS[param]) return param;
+    return /^\/en(\/|$)/.test(location.pathname) ? "en" : "es";
   } catch {
     return null;
   }
@@ -44,6 +48,24 @@ let current = (() => {
   const stored = readStored();
   return stored && DICTS[stored] ? stored : DEFAULT_LANG;
 })();
+
+/* Dirección de cada página en cada idioma. */
+const RUTAS = {
+  lobby: "/",
+  info: "/info",
+  work: "/work",
+  resume: "/resume",
+  legal: "/legal",
+  guias: "/guias",
+  guiaOracleAws: "/guias/oracle-vs-aws-gratis",
+  guiaNubes: "/guias/aws-azure-oracle",
+};
+
+export function ruta(page, lang = current) {
+  const r = RUTAS[page] ?? "/";
+  if (lang !== "en") return r;
+  return r === "/" ? "/en/" : `/en${r}`;
+}
 
 export function getLang() {
   return current;
@@ -104,6 +126,15 @@ export function apply(scope = document) {
       node.textContent = item;
       el.appendChild(node);
     });
+  });
+  /* Enlaces internos: data-ruta="info" apunta a /info o a /en/info según el
+     idioma; data-ancla añade el #. */
+  scope.querySelectorAll("[data-ruta]").forEach((el) => {
+    const ancla = el.getAttribute("data-ancla");
+    el.setAttribute(
+      "href",
+      ruta(el.getAttribute("data-ruta")) + (ancla ? `#${ancla}` : "")
+    );
   });
   if (typeof document !== "undefined" && scope === document) {
     document.documentElement.setAttribute("lang", current);

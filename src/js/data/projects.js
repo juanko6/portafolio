@@ -1,4 +1,8 @@
 // ÚNICA fuente de datos de Work (listado + details). T4.1 / T5.2.
+// `grupo` separa los casos de cliente del laboratorio. `antes` son las
+// plataformas que había (se tachan al entrar en pantalla) y `content.*.ahora`
+// lo que quedó; los dos son opcionales. Si el «antes» lleva texto traducible va
+// en `content.*.antes`, que manda sobre el de fuera.
 // Regla: todo lo estructurado de /work vive aquí; el chrome UI va por i18n.
 // T5.2 — bilingüe completo: la prosa traducible (timeline/place/about/extra)
 // vive en `content: { es, en }`. `name`, `rol`, `site`, `repo`, `media` y
@@ -22,9 +26,10 @@ export function getProjectContent(project, lang) {
 const PROYECTOS = [
   {
     slug: "menuunfolded",
+    grupo: "casos",
     name: "MenuUnfolded",
     rol: [
-      "Full Stack",
+      "Producto propio",
       "Next.js + TypeScript",
       "FastAPI + PostgreSQL",
       "Stripe + SSE",
@@ -34,14 +39,16 @@ const PROYECTOS = [
     repo: "https://github.com/juanko6",
     content: {
       es: {
-        timeline: "2026 – PRESENTE",
+        ahora: "Producto propio en producción, con cliente real",
+        timeline: "OCT 2024 – PRESENTE",
         place: "ESPAÑA",
         about:
           "SaaS que digitaliza cartas de restaurantes con QR: panel de administración, estadísticas de escaneo y suscripción freemium con Stripe. Importador de cartas con IA multimodal que extrae platos de fotos o PDFs.",
         extra: "~100 visitas diarias · en producción con cliente real",
       },
       en: {
-        timeline: "2026 – PRESENT",
+        ahora: "My own product in production, with a real client",
+        timeline: "OCT 2024 – PRESENT",
         place: "SPAIN",
         about:
           "SaaS that digitizes restaurant menus with QR codes: admin panel, scan statistics and a freemium subscription with Stripe. AI multimodal menu importer that extracts dishes from photos or PDFs.",
@@ -54,9 +61,11 @@ const PROYECTOS = [
      sale. */
   {
     slug: "cuquita",
+    grupo: "casos",
+    antes: ["WordPress", "Elementor", "HostGator"],
     name: "Cuquita Restaurant",
     rol: [
-      "Full Stack",
+      "Web y carta",
       "Astro 7 + TypeScript",
       "Carta desde la API de MenuUnfolded",
       "Bilingüe ES/EN",
@@ -66,6 +75,7 @@ const PROYECTOS = [
     repo: "https://github.com/juanko6/cuquita-restaurant-web",
     content: {
       es: {
+        ahora: "Web estática bilingüe, con la carta desde MenuUnfolded",
         timeline: "SEP 2026 – PRESENTE",
         place: "PENSILVANIA",
         about:
@@ -74,6 +84,7 @@ const PROYECTOS = [
           "Ocho piezas de movimiento sin una sola librería: el CI tumba el merge que pase de 40 KB de HTML, 25 de CSS o 15 de JS",
       },
       en: {
+        ahora: "A bilingual static site, with the menu from MenuUnfolded",
         timeline: "SEP 2026 – PRESENT",
         place: "PENNSYLVANIA",
         about:
@@ -85,9 +96,10 @@ const PROYECTOS = [
   },
   {
     slug: "loomcast",
+    grupo: "laboratorio",
     name: "Loomcast",
     rol: [
-      "Full Stack",
+      "IA en local",
       "Python + FastAPI",
       "Astro + Svelte",
       "llama.cpp + ComfyUI",
@@ -97,6 +109,8 @@ const PROYECTOS = [
     repo: "https://github.com/juanko6",
     content: {
       es: {
+        antes: ["APIs de pago por uso"],
+        ahora: "Modelos en local, sin cuota",
         timeline: "JUL 2026 – PRESENTE",
         place: "LOCAL",
         about:
@@ -105,6 +119,8 @@ const PROYECTOS = [
           "Benchmarking que redujo el render de horas a ~1,5 min por vídeo",
       },
       en: {
+        antes: ["Pay-per-use APIs"],
+        ahora: "Local models, no fee",
         timeline: "JUL 2026 – PRESENT",
         place: "LOCAL",
         about:
@@ -116,9 +132,10 @@ const PROYECTOS = [
   },
   {
     slug: "nuxoasist",
+    grupo: "casos",
     name: "NuxoAsist",
     rol: [
-      "Full Stack",
+      "Sistema a medida",
       "Node 22 + Fastify 5",
       "React 19 + Tailwind",
       "OpenAPI 3.1 (36 endpoints)",
@@ -128,6 +145,8 @@ const PROYECTOS = [
     repo: "https://github.com/juanko6",
     content: {
       es: {
+        antes: ["Firebase", "SendGrid", "Vercel", "Copias de pago"],
+        ahora: "Un solo servicio en Docker",
         timeline: "ENE – JUN 2026",
         place: "ESPAÑA",
         about:
@@ -135,6 +154,8 @@ const PROYECTOS = [
         extra: null,
       },
       en: {
+        antes: ["Firebase", "SendGrid", "Vercel", "Paid backups"],
+        ahora: "A single Docker service",
         timeline: "JAN – JUN 2026",
         place: "SPAIN",
         about:
@@ -145,9 +166,10 @@ const PROYECTOS = [
   },
   {
     slug: "mindcheck",
+    grupo: "laboratorio",
     name: "MindCheck",
     rol: [
-      "Full Stack",
+      "IA generativa",
       "Next.js + TypeScript",
       "FastAPI + PostgreSQL",
       "JWT + sesiones",
@@ -156,6 +178,7 @@ const PROYECTOS = [
     repo: "https://github.com/juanko6",
     content: {
       es: {
+        ahora: "Tests con IA a partir de un PDF",
         timeline: "2025",
         place: "REMOTE",
         about:
@@ -163,6 +186,7 @@ const PROYECTOS = [
         extra: null,
       },
       en: {
+        ahora: "AI quizzes from a PDF",
         timeline: "2025",
         place: "REMOTE",
         about:

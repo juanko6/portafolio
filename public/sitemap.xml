@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Las páginas, cada una con su versión en inglés bajo /en/. Al
+     añadir una página, va aquí y en el <head> de la página, con los mismos
+     enlaces hreflang. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://juanko.com/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanko.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanko.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanko.com/" />
+  </url>
+  <url>
+    <loc>https://juanko.com/info</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanko.com/info" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanko.com/en/info" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanko.com/info" />
+  </url>
+  <url>
+    <loc>https://juanko.com/work</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanko.com/work" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanko.com/en/work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanko.com/work" />
+  </url>
+  <url>
+    <loc>https://juanko.com/resume</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanko.com/resume" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanko.com/en/resume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanko.com/resume" />
+  </url>
+  <url>
+    <loc>https://juanko.com/legal</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanko.com/legal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanko.com/en/legal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanko.com/legal" />
+  </url>
+  <url>
+    <loc>https://juanko.com/guias</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanko.com/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanko.com/en/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanko.com/guias" />
+  </url>
+  <url>
+    <loc>https://juanko.com/guias/oracle-vs-aws-gratis</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanko.com/guias/oracle-vs-aws-gratis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanko.com/en/guias/oracle-vs-aws-gratis" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanko.com/guias/oracle-vs-aws-gratis" />
+  </url>
+  <url>
+    <loc>https://juanko.com/guias/aws-azure-oracle</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanko.com/guias/aws-azure-oracle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanko.com/en/guias/aws-azure-oracle" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanko.com/guias/aws-azure-oracle" />
+  </url>
+</urlset>

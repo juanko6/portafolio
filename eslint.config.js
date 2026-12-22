@@ -29,6 +29,12 @@ export default [
     },
   },
   {
-    ignores: ["dist/", "node_modules/", "referencia/", "downloads/"],
+    ignores: [
+      "dist/",
+      "node_modules/",
+      "referencia/",
+      "downloads/",
+      "public/v[0-9]*/",
+    ],
   },
 ];

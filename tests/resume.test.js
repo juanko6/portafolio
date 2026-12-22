@@ -55,13 +55,22 @@ describe("i18n del currículum", () => {
     expect(en.resume.experiencia).toBeUndefined();
   });
 
-  it("los proyectos del CV son los mismos que el trabajo seleccionado", () => {
+  /* Mismo orden que Work: primero los casos de cliente, luego el laboratorio. */
+  it("los proyectos del CV son los mismos que los de Work", () => {
     expect(es.resume.proyectos.items.map((p) => p.name)).toEqual([
       "MenuUnfolded",
-      "Loomcast",
+      "Cuquita Restaurant",
       "NuxoAsist",
+      "Loomcast",
       "MindCheck",
     ]);
+  });
+
+  it("el CV ya no ofrece prácticas: la web es para clientes", () => {
+    for (const d of [es, en]) {
+      expect(JSON.stringify(d.resume)).not.toMatch(/pr[aá]cticas|internship/i);
+      expect(d.resume.role).not.toMatch(/full stack/i);
+    }
   });
 });
 
@@ -76,15 +85,15 @@ function fakeFooterEl() {
 }
 
 describe("enlace del currículum en el footer", () => {
-  it("apunta al fichero, no a la URL limpia (el dev server no la resuelve)", () => {
-    expect(LINKS.resume).toBe("/resume.html");
+  it("apunta a la URL limpia (dev y preview la resuelven con rutasLimpias)", () => {
+    expect(LINKS.resume).toBe("/resume");
   });
 
   it("se pinta como cuarto enlace, traducible", () => {
     const el = fakeFooterEl();
     mount(el, {});
     expect(el.innerHTML).toContain(
-      '<a class="c-footer__link" href="/resume.html" data-i18n="footer.links.resume">'
+      '<a class="c-footer__link" href="/resume" data-ruta="resume" data-i18n="footer.links.resume">'
     );
   });
 

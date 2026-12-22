@@ -20,11 +20,22 @@ const PDF = {
   en: "/cv/juan-gutierrez-cv-en.pdf",
 };
 
+/* El PDF se imprime contra `vite preview` (localhost:4173), así que un href
+   relativo se congela en el PDF como `http://localhost:4173/`: el enlace
+   "juanko.com" del CV descargado no llevaba a ninguna parte. En la web sigue
+   siendo relativo —ahí es navegación interna— y solo en modo `?pdf=1` se
+   absolutiza. Con https:// explícito, además, el lector de PDF no avisa del
+   salto en claro al abrirlo. */
+const SITIO = "https://juanko.com/";
+const ES_PDF =
+  typeof location !== "undefined" &&
+  new URLSearchParams(location.search).has("pdf");
+
 const CONTACTO = [
   { label: "juanko.dev@gmail.com", href: LINKS.mail, external: false },
   { label: "github.com/juanko6", href: LINKS.github, external: true },
   { label: "linkedin.com/in/juanko6", href: LINKS.linkedin, external: true },
-  { label: "juanko.com", href: "/", external: false },
+  { label: "juanko.com", href: ES_PDF ? SITIO : "/", external: false },
 ];
 
 function el(tag, className, text) {
@@ -221,4 +232,4 @@ async function prepararPaginaUnica() {
   document.documentElement.dataset.pdfAltoMm = String(altoMm);
 }
 
-if (new URLSearchParams(location.search).has("pdf")) prepararPaginaUnica();
+if (ES_PDF) prepararPaginaUnica();

@@ -3,39 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Juan Gutiérrez — Info</title>
+    <title>Sobre mí — Juan Gutiérrez, ingeniero de IA en Alicante</title>
     <meta
       name="description"
-      content="Sobre mí: desarrollo full stack de extremo a extremo, formación, enfoque de producto y cómo trabajo. Último curso de Ingeniería Informática."
+      content="Ingeniero de IA y product builder en Alicante. Construyo el software de tu empresa, lo dejo en un servidor a tu nombre y me quedo a mantenerlo."
     />
     <meta name="author" content="Juan Gutiérrez" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#20150e" />
     <link rel="canonical" href="https://juanko.com/info" />
+    <link rel="alternate" hreflang="es" href="https://juanko.com/info" />
+    <link rel="alternate" hreflang="en" href="https://juanko.com/en/info" />
+    <link rel="alternate" hreflang="x-default" href="https://juanko.com/info" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Juan Gutiérrez" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://juanko.com/info" />
-    <meta property="og:title" content="Juan Gutiérrez — Info" />
+    <meta
+      property="og:title"
+      content="Sobre mí — Juan Gutiérrez, ingeniero de IA en Alicante"
+    />
     <meta
       property="og:description"
-      content="Sobre mí: desarrollo full stack de extremo a extremo, formación y enfoque de producto."
+      content="Ingeniero de IA y product builder. Software de empresa en un servidor a tu nombre, mantenido."
     />
     <meta property="og:image" content="https://juanko.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Juan Gutiérrez — Full Stack Developer"
+      content="Juan Gutiérrez — Ingeniero de IA y product builder"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Juan Gutiérrez — Info" />
+    <meta
+      name="twitter:title"
+      content="Sobre mí — Juan Gutiérrez, ingeniero de IA en Alicante"
+    />
     <meta
       name="twitter:description"
-      content="Sobre mí: desarrollo full stack de extremo a extremo, formación y enfoque de producto."
+      content="Ingeniero de IA y product builder. Software de empresa en un servidor a tu nombre, mantenido."
     />
     <meta name="twitter:image" content="https://juanko.com/og-image.png" />
 
@@ -48,6 +57,64 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/css/app.css" />
+    <!-- El build deja el contenido ya pintado dentro de #app para buscadores
+         y redes; se oculta hasta que el JS lo vuelve a pintar, para que el
+         titular no aparezca entero y luego se anime. Sin JS se ve tal cual. -->
+    <style>
+      #app[data-prerender] {
+        visibility: hidden;
+      }
+    </style>
+    <noscript>
+      <style>
+        #app[data-prerender] {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
+
+    <!-- Datos estructurados: quién eres y qué ofreces, para buscadores y
+         asistentes de IA. Solo lo que dice la propia web; sin precios
+         inventados ni valoraciones. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://juanko.com/info",
+        "isPartOf": {
+          "@id": "https://juanko.com/#web"
+        },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://juanko.com/#juan",
+          "name": "Juan Gutiérrez",
+          "jobTitle": "Ingeniero de IA · Product builder",
+          "url": "https://juanko.com/",
+          "image": "https://juanko.com/og-image.png",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Alicante",
+            "addressCountry": "ES"
+          },
+          "knowsLanguage": ["es", "en"],
+          "knowsAbout": [
+            "Agentes de IA",
+            "RAG",
+            "Inferencia en local",
+            "n8n",
+            "Software libre autoalojado",
+            "Docker",
+            "Next.js",
+            "FastAPI",
+            "PostgreSQL"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/juanko6",
+            "https://github.com/juanko6"
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

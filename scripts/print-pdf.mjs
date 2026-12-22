@@ -16,6 +16,7 @@
  */
 
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -138,5 +139,15 @@ try {
 } finally {
   cdp?.cerrar();
   chrome.kill();
-  rmSync(perfil, { recursive: true, force: true });
+  /* `kill()` solo manda la señal: Chrome sigue vivo unos ms y sigue escribiendo
+     en su perfil, así que el borrado se cruzaba con él y petaba con ENOTEMPTY
+     —y al abortar el script, el PDF del segundo idioma no llegaba a generarse.
+     Se espera a que el proceso muera de verdad, y aun así se reintenta. */
+  await once(chrome, "exit");
+  rmSync(perfil, {
+    recursive: true,
+    force: true,
+    maxRetries: 10,
+    retryDelay: 100,
+  });
 }

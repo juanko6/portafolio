@@ -1,11 +1,14 @@
 dist/
 node_modules/
 referencia/
+# prototipo local de la portada de servicios, fuera del build
+prueba-servicios/
 package-lock.json
 downloads/
 .playwright-mcp/
 
 # archivo historico: se conserva tal cual salio del servidor
 public/v1/
+public/v2/
 *.md
 

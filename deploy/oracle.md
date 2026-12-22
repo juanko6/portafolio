@@ -208,5 +208,10 @@ una nueva a nivel de server, tienes que replicarla en ellos o esas rutas se qued
 - **No meter el sitio en un contenedor.** Es HTML estático y el nginx del host ya lo sirve.
 - **No cambiar a Caddy** por el TLS automático: certbot ya renueva solo y Caddy consume bastante
   más memoria en una máquina que no la tiene.
-- **No activar HSTS** hasta que el sitio lleve semanas estable. El navegador lo cachea durante
-  meses y no hay forma rápida de deshacerlo. La línea está preparada y comentada en `nginx.conf`.
+- **No ampliar el HSTS a `includeSubDomains`.** Activado el 28/11/2026, `max-age=15768000`, solo
+  para el apex. En la máquina conviven `bitacora`, `cuquita` y `sivit.juanko.com`: con
+  `includeSubDomains` cualquiera de ellos quedaría obligado a servir TLS válido desde el primer
+  segundo o dejaría de ser accesible. Y no hay marcha atrás rápida: para desactivar el HSTS no
+  basta con quitar la línea, hay que servir `max-age=0` hasta que caduque lo ya cacheado.
+  Recuerda que la cabecera va repetida en los tres `location` con `add_header` propio: sin eso,
+  `/cv/*.pdf` y `/assets/` se servirían sin ella.

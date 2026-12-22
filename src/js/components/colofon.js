@@ -23,14 +23,51 @@ export function colofonField(key, href) {
   return field;
 }
 
-/* T3.4 — Colofón completo: desarrollo + tipografía + versión anterior
+/* Versiones anteriores archivadas, de la más reciente a la más antigua. Cada
+   una vive en public/vN/ (scripts/archivar-version.sh) y se enlaza con su
+   index.html: el servidor de desarrollo resuelve /vN/ contra la raíz. */
+export const VERSIONES = [
+  ["v2 · 2026", "/v2/index.html"],
+  ["v1 · 2025", "/v1/index.html"],
+];
+
+/* Un campo con la etiqueta y un enlace por versión, separados por comas. */
+export function colofonVersiones() {
+  const field = document.createElement("div");
+  field.className = "info__colofon-field";
+
+  const labelEl = document.createElement("span");
+  labelEl.className = "info__colofon-label";
+  labelEl.textContent = t("info.colofon.versiones");
+
+  const valueEl = document.createElement("span");
+  valueEl.className = "info__colofon-value";
+  VERSIONES.forEach(([nombre, href], i) => {
+    if (i > 0) {
+      const sep = document.createElement("span");
+      sep.textContent = ", ";
+      valueEl.appendChild(sep);
+    }
+    const a = document.createElement("a");
+    a.className = "info__colofon-link";
+    a.setAttribute("href", href);
+    a.textContent = nombre;
+    valueEl.appendChild(a);
+  });
+
+  field.appendChild(labelEl);
+  field.appendChild(valueEl);
+  return field;
+}
+
+/* T3.4 — Colofón completo: desarrollo + tipografía + versiones anteriores
    (T6.3) + retrato + bonus. Se reconstruye en cada cambio de idioma. */
 export function buildColofon() {
   const colofonEl = document.createElement("div");
   colofonEl.className = "info__colofon";
   colofonEl.appendChild(colofonField("info.colofon.desarrollo"));
   colofonEl.appendChild(colofonField("info.colofon.tipografia"));
-  colofonEl.appendChild(colofonField("info.colofon.v1", "/v1/index.html"));
+  colofonEl.appendChild(colofonVersiones());
 
   const portrait = document.createElement("img");
   portrait.className = "info__portrait";

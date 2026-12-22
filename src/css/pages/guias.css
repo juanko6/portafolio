@@ -1,0 +1,708 @@
+/* Guías — la lista (portada e índice) y la página de cada artículo.
+   Titular sobre espresso y lectura sobre crema. */
+
+.guias {
+  padding-bottom: var(--space-8);
+}
+
+.guias__cabeza,
+.guias__ancho {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--content-pad);
+}
+
+.guias__cabeza {
+  padding-block: clamp(3rem, 9vh, 6rem) clamp(2.5rem, 7vh, 4rem);
+}
+
+.guias__titulo {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.guias__sub {
+  max-width: 52ch;
+  margin-top: var(--space-5);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #cbb9a7;
+}
+
+.guias__crema,
+.sv-guias {
+  background: var(--color-cream);
+  color: var(--color-cream-text);
+}
+
+.guias__crema {
+  flex: 1 1 auto;
+  padding-block: clamp(2.5rem, 7vh, 4.5rem) clamp(4rem, 10vh, 7rem);
+}
+
+.sv-guias {
+  padding-block: clamp(4rem, 10vh, 7rem);
+}
+
+.sv-guias .guias-lista {
+  margin-top: var(--space-7);
+}
+
+:is(.guias__crema, .sv-guias) :focus-visible {
+  outline: 2px solid #b83c12;
+  outline-offset: 3px;
+}
+
+/* ── Lista ────────────────────────────────────────────────────────────── */
+
+.guias-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(26, 16, 11, 0.2);
+}
+
+.guias-fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: 13rem 1.15fr 1fr 2rem;
+  gap: var(--space-6);
+  align-items: center;
+  padding-block: var(--space-6);
+  border-bottom: 1px solid rgba(26, 16, 11, 0.2);
+}
+
+.guias-fila__q {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.guias-fila__q a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.guias-fila__q a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.guias-fila__r {
+  max-width: 46ch;
+  line-height: 1.6;
+  color: var(--color-cream-muted);
+}
+
+.guias-fila__flecha {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  text-align: right;
+  color: #b83c12;
+  transition: translate var(--duration) var(--ease-out);
+}
+
+.guias-fila:hover .guias-fila__q a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guias-fila:hover .guias-fila__flecha {
+    translate: 0.35rem 0;
+  }
+}
+
+.guias__todas {
+  display: inline-block;
+  margin-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.guias__todas:hover {
+  color: #b83c12;
+}
+
+/* ── Artículo ─────────────────────────────────────────────────────────── */
+
+.guia__cabeza {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.guia__titulo {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+}
+
+.guia__dibujo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.guia__dibujo .sv-pausa {
+  align-self: flex-end;
+}
+
+.guia__firma {
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #b9a592;
+}
+
+.guia__texto {
+  width: 100%;
+  max-width: 47rem;
+  margin-inline: auto;
+  padding-inline: var(--content-pad);
+}
+
+.guia__texto h2 {
+  margin: 3.25rem 0 var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.guia__texto :is(p, li) {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.guia__texto section > * + p,
+.guia__texto section > p + ul {
+  margin-top: var(--space-4);
+}
+
+.guia__texto h2 + p {
+  margin-top: 0;
+}
+
+.guia__texto section > ul {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.guia__texto li + li {
+  margin-top: var(--space-2);
+}
+
+.guia__texto li::marker {
+  color: #b83c12;
+}
+
+.guia__texto strong {
+  font-weight: 600;
+}
+
+.guia__texto :is(p, li) a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #b83c12;
+  text-underline-offset: 0.2em;
+}
+
+.guia__texto :is(p, li) a:hover {
+  color: #b83c12;
+}
+
+.guia__texto .guia__corta {
+  padding: 1.6rem;
+  background: #fffaf3;
+  border: 1px solid rgba(26, 16, 11, 0.18);
+  border-radius: 10px;
+}
+
+.guia__texto .guia__corta h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+}
+
+.guia__texto .guia__fuentes h2 {
+  font-size: 1.35rem;
+}
+
+.guia__texto .guia__fuentes li {
+  font-size: 0.95rem;
+}
+
+.guia__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--color-cream-text);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.guia__tabla :is(th, td) {
+  padding: 0.9rem 1rem 0.9rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(26, 16, 11, 0.2);
+}
+
+.guia__tabla thead th {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.guia__tabla tbody th {
+  width: 26%;
+  font-weight: 400;
+  color: var(--color-cream-muted);
+}
+
+.guia__fin {
+  max-width: 47rem;
+  margin-inline: auto;
+  padding: 4.5rem var(--content-pad);
+}
+
+.guia__fin h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* ── Ilustraciones ────────────────────────────────────────────────────── */
+
+.il {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.il text {
+  fill: var(--color-text);
+  stroke: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  text-anchor: middle;
+}
+
+.il .il-seis {
+  font-family: var(--font-display);
+  font-size: 40px;
+}
+
+.il-led {
+  fill: var(--color-text);
+  stroke: none;
+}
+
+.il-oracle,
+.il-naranja {
+  stroke: var(--color-glow);
+}
+
+.il-oracle .il-led,
+.il-naranja .il-gota {
+  fill: var(--color-glow);
+}
+
+.il-suave {
+  stroke: var(--color-glow-soft);
+  stroke-width: 5;
+}
+
+.il-cometa {
+  stroke: var(--color-glow);
+  stroke-width: 7;
+  stroke-dasharray: 26 74;
+}
+
+.il-mes {
+  stroke-width: 7;
+}
+
+.il-gota {
+  fill: var(--color-text);
+  stroke: none;
+}
+
+.guias-fila__dibujo {
+  padding: 0.9rem;
+  background: var(--color-bg);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .il-cometa {
+    animation: il-corre 4s linear infinite;
+  }
+
+  .il-led {
+    animation: il-parpadea 1.8s steps(1, end) calc(var(--i) * 0.45s) infinite;
+  }
+
+  .il-mes {
+    animation: il-gasta 9s ease-in-out calc(var(--i) * 0.7s) infinite;
+  }
+
+  .il-aws {
+    animation: il-apaga 9s ease-in-out 3.5s infinite;
+  }
+
+  .il-nube {
+    animation: il-flota 5s ease-in-out calc(var(--i) * -1.4s) infinite alternate;
+  }
+
+  /* --r reparte las gotas por el recorrido: siempre hay alguna cayendo. */
+  .il-gota {
+    animation: il-cae 2.4s linear calc(var(--r) * -2.4s) infinite;
+  }
+
+  .is-quieta .il * {
+    animation-play-state: paused;
+  }
+
+  /* En la lista se mueven al entrar en pantalla (.is-viva, cinco segundos), al
+     pasar por encima o al llegar con el teclado. */
+  .guias-fila:not(:hover, :focus-within, .is-viva) .il * {
+    animation: none;
+  }
+}
+
+@keyframes il-corre {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes il-parpadea {
+  50% {
+    opacity: 0.25;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+@keyframes il-gasta {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  52%,
+  94% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes il-apaga {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  54%,
+  62% {
+    opacity: 0.25;
+  }
+  68% {
+    opacity: 1;
+  }
+}
+
+@keyframes il-flota {
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes il-cae {
+  0% {
+    cy: 92px;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    cy: 198px;
+    opacity: 0;
+  }
+}
+
+/* ── Figuras del artículo ─────────────────────────────────────────────── */
+
+.guia__fig {
+  margin: var(--space-6) 0;
+}
+
+.guia__fig figcaption {
+  margin-top: var(--space-4);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-cream-muted);
+}
+
+.fig-meses,
+.fig-puntos {
+  padding: 1.6rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border-radius: 10px;
+}
+
+:is(.fig-meses, .fig-puntos) figcaption {
+  color: #cbb9a7;
+}
+
+.fig-meses__fila,
+.fig-puntos__fila {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 7.5rem;
+  gap: var(--space-4);
+  align-items: center;
+  padding-block: 0.6rem;
+}
+
+:is(.fig-meses__nombre, .fig-puntos__nombre) {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+:is(.fig-meses__texto, .fig-puntos__texto) {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-variant-numeric: lining-nums;
+}
+
+.fig-meses__pista {
+  position: relative;
+  height: 14px;
+  background: rgba(243, 236, 225, 0.1);
+  border-radius: 99px;
+}
+
+.fig-meses__barra {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--ancho) * 100%);
+  background: var(--color-text);
+  border-radius: 99px;
+}
+
+/* La de Oracle no acaba: la punta sigue más allá del último mes. */
+.fig-meses__fila--sin .fig-meses__barra {
+  background: var(--color-glow);
+}
+
+.fig-meses__fila--sin .fig-meses__pista::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: solid var(--color-glow);
+  border-width: 3px 3px 0 0;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+
+.fig-meses__eje {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.4rem calc(7.5rem + var(--space-4)) 0 calc(4rem + var(--space-4));
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #b9a592;
+}
+
+.fig-puntos__malla {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.fig-puntos__malla i {
+  aspect-ratio: 1;
+  background: var(--color-text);
+  border-radius: 50%;
+}
+
+.fig-puntos__fila--mucho .fig-puntos__malla i {
+  background: var(--color-glow);
+}
+
+.guia__captura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(26, 16, 11, 0.2);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-espera .fig-meses__barra {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  .is-espera .fig-meses__pista::after,
+  .is-espera .fig-puntos__malla i,
+  .guia__captura.is-espera img {
+    opacity: 0;
+  }
+
+  .is-visible .fig-meses__barra {
+    transform: none;
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  .is-visible .fig-meses__fila--sin .fig-meses__barra {
+    transition-duration: 1.8s;
+  }
+
+  .is-visible .fig-meses__pista::after {
+    opacity: 1;
+    transition: opacity 0.3s 1.4s;
+  }
+
+  .is-visible .fig-puntos__malla i {
+    opacity: 1;
+    transition: opacity 0.25s calc(var(--i) * 18ms);
+  }
+
+  .guia__captura.is-espera img {
+    transform: translateY(1.25rem);
+  }
+
+  /* Sin JS nadie marca is-visible: el HTML del build se ve ya acabado. */
+  #app[data-prerender] .is-espera :is(.fig-meses__barra, i, img),
+  #app[data-prerender] .is-espera .fig-meses__pista::after {
+    opacity: 1;
+    transform: none;
+  }
+
+  .guia__captura.is-visible img {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s var(--ease-out),
+      transform 0.7s var(--ease-out);
+  }
+}
+
+@media (max-width: 48em) {
+  .guia__cabeza {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .guias-fila__dibujo {
+    grid-column: 1 / -1;
+  }
+
+  .fig-meses,
+  .fig-puntos {
+    padding: 1.2rem;
+  }
+
+  .fig-meses__fila,
+  .fig-puntos__fila {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem;
+  }
+
+  .fig-meses__pista,
+  .fig-puntos__malla {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .fig-meses__pista {
+    margin-right: 8px;
+  }
+
+  .fig-meses__eje {
+    margin-inline: 0 8px;
+  }
+
+  .guias-fila {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .guias-fila__r {
+    grid-column: 1 / -1;
+  }
+
+  .guias-fila__flecha {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Cada fila, un bloque: el concepto arriba y debajo un valor por nube. */
+  .guia__tabla,
+  .guia__tabla tbody,
+  .guia__tabla tr {
+    display: block;
+  }
+
+  .guia__tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .guia__tabla tr {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid rgba(26, 16, 11, 0.2);
+  }
+
+  .guia__tabla :is(tbody th, td) {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .guia__tabla tbody td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .guia__tabla tbody td::before {
+    content: attr(data-col);
+    font-family: var(--font-display);
+  }
+}

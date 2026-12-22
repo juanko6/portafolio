@@ -2,8 +2,8 @@
 
 **En producción: https://juanko.com**
 
-Portafolio personal estático — 5 vistas (Lobby, Info, Work, Resume, 404) con i18n ES/EN, más el
-portafolio anterior archivado en [`/v1/`](https://juanko.com/v1/).
+Portafolio personal estático — 5 vistas (Lobby, Info, Work, Resume, 404) con i18n ES/EN, más los
+portafolios anteriores archivados en [`/v2/`](https://juanko.com/v2/) (2026, generado con `scripts/archivar-version.sh`) y [`/v1/`](https://juanko.com/v1/) (2025).
 
 **Stack:** vanilla JS + [Vite 8](https://vite.dev) (multi-página) + CSS por capas. Sin framework ni dependencias de runtime.
 

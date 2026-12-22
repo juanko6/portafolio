@@ -63,32 +63,36 @@ describe("colofonField", () => {
   });
 
   it("con href, el valor es un enlace con la clase de enlace", () => {
-    const [, value] = colofonField(
-      "info.colofon.v1",
-      "/v1/index.html"
-    ).children;
+    const [, value] = colofonField("info.colofon.desarrollo", "/info").children;
     expect(value.tag).toBe("a");
-    expect(value.getAttribute("href")).toBe("/v1/index.html");
+    expect(value.getAttribute("href")).toBe("/info");
     expect(value.className).toContain("info__colofon-link");
   });
 });
 
 describe("buildColofon", () => {
-  /* T6.3 — el enlace al portafolio anterior es la razón de ser de este test */
-  it("incluye el enlace al v1 en español", () => {
-    const [, , v1] = buildColofon().children;
-    const [label, value] = v1.children;
-    expect(label.textContent).toBe("VERSIÓN ANTERIOR");
-    expect(value.textContent).toBe("v1 · 2025");
-    expect(value.getAttribute("href")).toBe("/v1/index.html");
+  /* T6.3 — los enlaces a los portafolios anteriores son la razón de ser de
+     este test: la v2 primero, después la v1. */
+  it("enlaza las versiones anteriores en español", () => {
+    const [, , versiones] = buildColofon().children;
+    const [label, value] = versiones.children;
+    expect(label.textContent).toBe("VERSIONES ANTERIORES");
+    const enlaces = value.children.filter((c) => c.tag === "a");
+    expect(enlaces.map((a) => a.textContent)).toEqual([
+      "v2 · 2026",
+      "v1 · 2025",
+    ]);
+    expect(enlaces.map((a) => a.getAttribute("href"))).toEqual([
+      "/v2/index.html",
+      "/v1/index.html",
+    ]);
   });
 
-  it("incluye el enlace al v1 en inglés", () => {
+  it("enlaza las versiones anteriores en inglés", () => {
     setLang("en");
-    const [, , v1] = buildColofon().children;
-    const [label, value] = v1.children;
-    expect(label.textContent).toBe("PREVIOUS VERSION");
-    expect(value.getAttribute("href")).toBe("/v1/index.html");
+    const [, , versiones] = buildColofon().children;
+    const [label] = versiones.children;
+    expect(label.textContent).toBe("PREVIOUS VERSIONS");
   });
 
   it("mantiene retrato y bonus después de los campos", () => {

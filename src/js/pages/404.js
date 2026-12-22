@@ -18,6 +18,7 @@ body.setAttribute("data-i18n", "notfound.body");
 const back = document.createElement("a");
 back.className = "c-btn c-btn--lg notfound__back";
 back.href = "/";
+back.setAttribute("data-ruta", "lobby");
 back.setAttribute("data-i18n", "notfound.back");
 
 main.append(title, body, back);

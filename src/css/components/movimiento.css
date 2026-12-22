@@ -1,0 +1,270 @@
+/* Gestos de movimiento compartidos: los usan la portada, Info y Work, para que
+   las tres páginas se muevan igual. Los monta src/js/components/movimiento.js.
+   Todo se anima solo con prefers-reduced-motion: no-preference; sin él, cada
+   pieza se queda en su estado final. */
+
+/* ── Palabras que entran a saltos (titulares) ─────────────────────────── */
+
+.m-p,
+.m-p > span {
+  display: inline-block;
+}
+
+.m-p[data-lado="izq"] {
+  --dx: -1;
+}
+.m-p[data-lado="izq"] > span {
+  transform-origin: 0 100%;
+}
+.m-p[data-lado="der"] {
+  --dx: 1;
+}
+.m-p[data-lado="der"] > span {
+  transform-origin: 100% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cada palabra aparece pequeña y crece a saltos, sin interpolar: la escala
+     pasa de golpe por tres tamaños. Luego deriva un poco hacia su sitio,
+     alternando lado. */
+  .m-p > span {
+    animation:
+      m-salta 1s step-end calc(var(--i) * 0.12s) both,
+      m-deriva 0.25s ease-out calc(var(--i) * 0.12s + 0.55s) both;
+  }
+
+  /* Lo que acompaña al titular entra cuando este termina (--fin-titulo lo
+     fija palabras()). */
+  .m-tras-titulo {
+    animation: m-sube 1s cubic-bezier(0.16, 1, 0.3, 1) var(--fin-titulo, 1.2s)
+      both;
+  }
+}
+
+/* Microanimación de Info y Work: la palabra sube 0,2em y aparece. Nunca se
+   ve pequeña ni a medio tamaño. */
+@media (prefers-reduced-motion: no-preference) {
+  .m-suave .m-p > span {
+    animation: m-asoma 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.05s)
+      both;
+  }
+  .m-suave .m-tras-titulo {
+    animation-duration: 0.7s;
+  }
+}
+
+@keyframes m-asoma {
+  from {
+    opacity: 0;
+    transform: translateY(0.2em);
+  }
+}
+
+@keyframes m-salta {
+  0%,
+  15% {
+    color: transparent;
+    transform: scale(0.35);
+  }
+  30% {
+    color: inherit;
+    transform: scale(0.35);
+  }
+  45% {
+    transform: scale(0.65);
+  }
+  55%,
+  100% {
+    color: inherit;
+    transform: scale(1);
+  }
+}
+
+@keyframes m-deriva {
+  from {
+    translate: calc(var(--dx) * 0.08em) 0;
+  }
+}
+
+@keyframes m-sube {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    filter: blur(6px);
+  }
+}
+
+/* ── Texto que se enciende palabra a palabra al hacer scroll ──────────── */
+
+/* --m-apagado es el color del que parte cada palabra: oscuro sobre espresso,
+   claro sobre crema. */
+:root {
+  --m-apagado: #5a463a;
+}
+
+.cream-section {
+  --m-apagado: rgba(26, 16, 11, 0.22);
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .m-w {
+      animation: m-enciende linear both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 36%;
+    }
+
+    /* Bloques que suben al entrar en pantalla. */
+    .m-entra {
+      animation: m-sube linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes m-enciende {
+  from {
+    color: var(--m-apagado);
+  }
+}
+
+/* ── Tachado que se dibuja al entrar en pantalla ──────────────────────── */
+
+/* La raya es un fondo, no un ::after: así el sujeto del view() es el propio
+   elemento. Sin soporte o con movimiento reducido, ya está tachado. */
+.m-tacha {
+  text-decoration: none;
+  background: linear-gradient(var(--color-glow), var(--color-glow)) 0 58% / 100%
+    2px no-repeat;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .m-tacha {
+      animation: m-tacha linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
+      animation-delay: calc(var(--k, 0) * 40ms);
+    }
+  }
+}
+
+@keyframes m-tacha {
+  from {
+    background-size: 0% 2px;
+  }
+}
+
+/* ── Glitch: dos copias de color que asoman en cortes ─────────────────── */
+
+/* El texto vive en data-texto (lo pone glitch() en movimiento.js). Las copias
+   naranja y cian se recortan en franjas horizontales mientras el elemento
+   entra con el scroll, y al pasar el ratón; luego se apagan y queda el texto
+   limpio. El "/ ''" deja las copias fuera del lector de pantalla. */
+.m-glitch {
+  --m-glitch-a: var(--color-glow);
+  --m-glitch-b: #5ee8f2;
+  position: relative;
+}
+
+.cream-section .m-glitch {
+  --m-glitch-b: #0e9aa7;
+}
+
+.m-glitch::before,
+.m-glitch::after {
+  content: attr(data-texto);
+  content: attr(data-texto) / "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+.m-glitch::before {
+  color: var(--m-glitch-a);
+}
+
+.m-glitch::after {
+  color: var(--m-glitch-b);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-glitch:hover::before {
+    animation: m-corte-a 0.7s steps(1, end);
+  }
+  .m-glitch:hover::after {
+    animation: m-corte-b 0.7s steps(1, end);
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .m-glitch:not(:hover)::before,
+    .m-glitch:not(:hover)::after {
+      animation: m-corte-a steps(1, end) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+    .m-glitch:not(:hover)::after {
+      animation-name: m-corte-b;
+    }
+  }
+}
+
+@keyframes m-corte-a {
+  0% {
+    clip-path: inset(10% 0 62% 0);
+    translate: -0.06em 0;
+  }
+  18% {
+    clip-path: inset(55% 0 20% 0);
+    translate: 0.05em 0;
+  }
+  36% {
+    clip-path: inset(28% 0 50% 0);
+    translate: -0.03em 0;
+  }
+  54% {
+    clip-path: inset(70% 0 8% 0);
+    translate: 0.04em 0;
+  }
+  72% {
+    clip-path: inset(40% 0 44% 0);
+    translate: -0.02em 0;
+  }
+  90%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    translate: 0;
+  }
+}
+
+@keyframes m-corte-b {
+  0% {
+    clip-path: inset(60% 0 15% 0);
+    translate: 0.06em 0;
+  }
+  18% {
+    clip-path: inset(18% 0 66% 0);
+    translate: -0.05em 0;
+  }
+  36% {
+    clip-path: inset(78% 0 4% 0);
+    translate: 0.04em 0;
+  }
+  54% {
+    clip-path: inset(5% 0 80% 0);
+    translate: -0.03em 0;
+  }
+  72% {
+    clip-path: inset(48% 0 34% 0);
+    translate: 0.02em 0;
+  }
+  90%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    translate: 0;
+  }
+}

@@ -6,7 +6,10 @@
     "work": "Work",
     "notfound": "404",
     "back": "Back",
-    "resume": "Resume"
+    "resume": "Resume",
+    "menu": "Menu",
+    "legal": "Legal",
+    "guias": "Guides"
   },
   "footer": {
     "location": "Alicante, SPAIN",
@@ -15,63 +18,237 @@
       "mail": "Mail",
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "resume": "Resume"
+      "resume": "Resume",
+      "legal": "Legal"
     },
     "copyright": "©JG/"
   },
   "lobby": {
-    "badges": {
-      "fs": "FS",
-      "year": "26"
+    "titulo": ["Stop renting", "your software."],
+    "frase": ["Same tools.", "Your server.", "Lower bill."],
+    "medir": {
+      "aria": "Review your website's bill",
+      "label": "Your website's domain",
+      "placeholder": "yourcompany.com",
+      "boton": "Cut the bill",
+      "nota": "Free and instant, up to 5 lookups a day: the paid platforms visible on your domain. Which ones you can drop, I'll tell you in the review.",
+      "errorVacio": "Type your website's domain, for example yourcompany.com",
+      "errorFormato": "That doesn't look like a domain. Write it like this: yourcompany.com",
+      "asunto": "Review my bill: {dominio}",
+      "cuerpo": "Hi Juan,\n\nMy website is {dominio}. Which paid platforms does it use, and how much could I stop paying?\n\n",
+      "buscando": "Looking up {dominio}…",
+      "encontrado1": "{dominio} shows 1 platform:",
+      "encontradoN": "{dominio} shows {n} platforms:",
+      "ninguna": "From the outside, {dominio} shows no known platform. That doesn't mean there are none: what the website uses inside can't be seen from here.",
+      "noExiste": "I can't find {dominio}. Check the spelling.",
+      "fallo": "I couldn't run the lookup right now. Ask me for the review and I'll do it myself.",
+      "aviso": "This is what can be seen from the outside, in the domain's public DNS. The review also looks at what the website uses inside and what you pay for each thing.",
+      "pedir": "Ask for the full review",
+      "oEscribe": "or write to me at {correo}",
+      "cuerpoLista": "Hi Juan,\n\nMy website is {dominio}. Your lookup shows: {plataformas}. How much could I stop paying?\n\n",
+      "tipos": {
+        "correo": "Email",
+        "envios": "Email sending",
+        "crm": "CRM and marketing",
+        "soporte": "Customer support",
+        "herramientas": "Team tools",
+        "web": "Website or shop",
+        "alojamiento": "Domain and hosting"
+      },
+      "quedan1": "You have 1 lookup left today.",
+      "quedanN": "You have {n} lookups left today.",
+      "agotadas": "You've reached today's 5 lookups. You can search again {cuando}.",
+      "limite": "You've already used today's 5 lookups. You can search again {cuando}. If you want me to look at {dominio} sooner, ask for the review.",
+      "cuandoHoy": "today at {hora}",
+      "cuandoManana": "tomorrow at {hora}",
+      "libre": "free or paid plan"
     },
-    "desc": "FULL STACK DEVELOPER IN THE FINAL YEAR OF COMPUTER ENGINEERING. I DESIGN AND BUILD COMPLETE SYSTEMS END TO END, FROM DOMAIN TO CLOUD DEPLOYMENT. I HAVE MY OWN PRODUCT LIVE IN PRODUCTION WITH A REAL CLIENT AND SUBSCRIPTION.",
-    "statusLabel": "STATUS",
-    "status": "AVAILABLE FOR AN INTERNSHIP AGREEMENT AND ROLES IN SPAIN. LET'S TALK ABOUT YOUR PROJECT!",
-    "cta": {
-      "info": "Info",
-      "work": "Work"
+    "garantia": "If it doesn't come out cheaper in your case, I'll tell you in the review and we won't do anything.",
+    "pausar": "Pause",
+    "seguir": "Play",
+    "sistema": {
+      "titulo": "Ten accounts for a single website.",
+      "aria": "How your website looks",
+      "sin": "Without system design",
+      "con": "With system design",
+      "textoSin": "Each piece is an account, a password and a bill that goes up whenever it likes. If a platform changes its price, you pay. If it shuts down, you migrate in a hurry.",
+      "textoCon": "The same pieces, on a server in your name. One account, one password and a single line on the bill, the same every month.",
+      "tuWeb": "Your website",
+      "tuServidor": "Your server",
+      "piezas": "web · data · email · chat · backups",
+      "factura": "This month's bill",
+      "lineaServidor": "Your server and its maintenance",
+      "cuotaFija": "fixed monthly fee",
+      "total": "Total per month",
+      "mismo": "The same every month",
+      "nota": "A 10-person business, on the highest plan with a published price, billed annually where possible. Before tax. Prices from the official websites as of 10 Dec 2026.",
+      "detalles": [
+        "3 developer seats",
+        "database",
+        "100,000 emails",
+        "3 agents",
+        "3 sales reps",
+        "10,000 contacts",
+        "10 seats",
+        "2,000 tasks",
+        "10 seats",
+        "{importe} a year"
+      ]
+    },
+    "casos": {
+      "titulo": "What I've already changed.",
+      "items": [
+        {
+          "quien": "Sivit",
+          "sub": "Eye-care software · Colombia",
+          "antes": ["TeamViewer"],
+          "ahora": "RustDesk on their own server",
+          "dato": "€0 in licences"
+        },
+        {
+          "quien": "Sivit",
+          "sub": "AI support chat",
+          "antes": ["Rented support chat"],
+          "ahora": "Chatwoot, n8n and AI on their own server",
+          "dato": "They only pay for AI and WhatsApp usage"
+        },
+        {
+          "quien": "Cuquita Restaurant",
+          "sub": "Restaurant website",
+          "antes": ["WordPress", "Elementor", "HostGator"],
+          "ahora": "A bilingual static site",
+          "dato": "No paid hosting or plugins"
+        },
+        {
+          "quien": "MenuUnfolded",
+          "sub": "My own product, in production",
+          "antes": ["Supabase", "Firebase", "Netlify", "Vercel"],
+          "ahora": "A single cloud instance",
+          "dato": "€0 on platforms for two years"
+        },
+        {
+          "quien": "NuxoAsist",
+          "sub": "Time tracking and clock-in",
+          "antes": ["Firebase", "SendGrid", "Vercel", "Paid backups"],
+          "ahora": "A single Docker service",
+          "dato": "Database, email and automatic backups built in"
+        }
+      ]
+    },
+    "planes": {
+      "titulo": "Where do we start?",
+      "sub": "Three ways to work with me. They all start with the review, which is free.",
+      "items": [
+        {
+          "titulo": "Tell me how much I'm overpaying.",
+          "desc": "You show me what you pay each month for software and platforms, and we go through it together on a call.",
+          "puntos": [
+            "Every tool, with what it costs you per year",
+            "What to keep, what to change and what to build",
+            "No obligation to hire anything afterwards"
+          ],
+          "nombre": "Review",
+          "cifra": "Free"
+        },
+        {
+          "titulo": "Check what I already have.",
+          "desc": "Before touching anything, I take a thorough look at your website, your servers and your accounts, and put it in writing.",
+          "puntos": [
+            "Security, backups and who has access to what",
+            "Data protection under the law that applies where you operate",
+            "A report with what to fix first"
+          ],
+          "nombre": "Audit",
+          "cifra": "€30"
+        },
+        {
+          "titulo": "Switch it and keep it running.",
+          "desc": "I replace what you don't need with open-source software on a server in your name, or build it from scratch. And I stay on to maintain it.",
+          "puntos": [
+            "Migration without losing data or customers",
+            "Nightly backups and security updates",
+            "A maintenance report every month"
+          ],
+          "nombre": "Lower the bill",
+          "cifra": "up to −90%",
+          "nota": "on your monthly bill"
+        }
+      ]
+    },
+    "dato": {
+      "texto": "35% of teams have already replaced at least one paid tool with their own software {servidor}. 78% plan to build more in 2026 {sube}. Those who wait keep paying the fee every month {calendario}.",
+      "boton": "Let's review your bill",
+      "asunto": "Let's review my bill",
+      "fuente": "Source: {enlace}, 17 February 2026. Survey of 817 Retool customers and developers in late 2025. Retool sells tools for building your own software."
+    },
+    "faq": {
+      "titulo": "Why trust someone who works alone?",
+      "firma": "Because what I set up for others is what I use myself. MenuUnfolded, my product, has been in production for two years without paying for a single platform, and I maintain it with the same system I offer you. If something breaks, the person who fixes it is the one who built it.",
+      "items": [
+        {
+          "p": "What if something happens to you?",
+          "r": "Nothing stays in my head or in my name. The server, the domain and the passwords are yours from day one, everything is documented and the software is open source: any technician can pick up where I left off."
+        },
+        {
+          "p": "How much will I save?",
+          "r": "It depends on what you pay today. In the review I give you the figure line by line before you decide anything. If changing something isn't worth it, I'll tell you and you leave it as it is."
+        },
+        {
+          "p": "Isn't open-source software less secure?",
+          "r": "What makes a tool secure is how it's maintained: updates kept current, nightly backups and reviewed access. That's exactly what maintenance covers, and every month you get a report of what was done."
+        },
+        {
+          "p": "What if one day I want to leave?",
+          "r": "You leave with everything: your data exported, the server in your name and the documentation. No minimum term and no closed formats to tie you down."
+        },
+        {
+          "p": "Does it comply with data protection law?",
+          "r": "Yes. Before starting, I check which data protection law applies to you based on where you work and where your customers are, and I set the system up to comply with it: where the data is stored, who can access it and how long it's kept. Your data lives on a server you control, not scattered across ten platforms, and we sign the data processing agreement that law requires. If something needs a lawyer, I'll tell you."
+        },
+        {
+          "p": "Do you build custom apps or only migrate?",
+          "r": "Both. If an open-source tool already does what you need, I install it. If it doesn't exist, I build it from scratch and maintain it the same way."
+        }
+      ]
     }
   },
   "info": {
-    "badge": "HI!",
-    "title": "HI! I'M JUAN GUTIÉRREZ, A FULL STACK DEVELOPER AND A PRODUCT MIND.",
-    "sub": "Final year of Computer Engineering. Always looking to collaborate with teams and products that value craft.",
+    "badge": "HELLO",
+    "title": "I'm Juan. AI engineer and product builder.",
+    "sub": "I build your company's software, put it on a server in your name and stay on to maintain it. From Alicante, working remotely.",
     "sobreMi": {
       "title": "ABOUT ME",
-      "text": "I work end to end: written spec, domain, API contract, backend and frontend with TDD. I integrate AI into real products, including local inference. My marketing background and 10 years in digital environments bring product and conversion judgment.*",
-      "nota": "*This doesn't cover everything. If you're working on something close to it, or something different that's worth doing, email me."
+      "text": "Before I wrote code I spent ten years in marketing and advertising, in Colombia and the United States. That's why I look at the bill and the business first, and the code second. I'm finishing Computer Engineering in Alicante and I run my own product in production, paying 0 in licences.",
+      "nota": "If you pay every month for tools that could be yours, write to me and we'll look at it."
     },
     "email": {
       "title": "EMAIL",
       "text": "juanko.dev@gmail.com"
     },
     "focus": {
-      "title": "FOCUS",
+      "title": "WHAT I WORK WITH",
       "items": [
-        "Full Stack",
-        "Next.js / React",
-        "FastAPI / Node",
-        "PostgreSQL",
-        "Docker / Cloud",
-        "LLM & Local inference",
-        "TDD & SDD",
-        "AI in product"
+        "AI agents and RAG",
+        "Local inference",
+        "n8n and automation",
+        "Next.js · React · Astro",
+        "FastAPI · Node · PostgreSQL",
+        "Docker and Linux",
+        "Self-hosted open source"
       ]
     },
     "extra": {
       "title": "EXTRA",
       "items": [
-        "Spanish (native)",
-        "English (fluent technical reading and documentation)",
-        "Open to an internship agreement",
-        "B driver's license"
+        "Spanish (native) · technical English",
+        "Alicante, Spain · remote"
       ]
     },
     "resumen": {
-      "title": "RESUMÉ",
+      "title": "SUMMARY",
       "items": [
-        "FULL STACK DEV · 2026 – PRESENT · menuunfolded.com",
-        "FREELANCE FULL STACK · MAR 23 – DEC 24 · US",
+        "PRODUCT BUILDER · OCT 2024 – PRESENT · menuunfolded.com",
+        "FREELANCE DEVELOPMENT · MAR 23 – DEC 24 · US",
         "WEB & DIGITAL MARKETING · 2021 – 2023 · BOGOTÁ"
       ]
     },
@@ -83,18 +260,36 @@
       "title": "COLOPHON",
       "desarrollo": "DEVELOPMENT: Juan C. Gutiérrez",
       "tipografia": "TYPOGRAPHY: Playfair Display · Inter · JetBrains Mono",
-      "v1": "PREVIOUS VERSION: v1 · 2025",
+      "versiones": "PREVIOUS VERSIONS",
       "bonus": "I like the point where engineering shows without being seen: latency that isn't there, an empty state that doesn't scare, copy that decides for you. That's where I work."
-    }
+    },
+    "tuyo": {
+      "title": "WHAT'S YOURS",
+      "items": [
+        "The server is in your name. I get in with the access you give me.",
+        "The code and the data are yours from day one.",
+        "If we stop working together one day, everything keeps running.",
+        "I write down how it's set up, so someone else can take over."
+      ]
+    },
+    "cta": "Review my bill for free"
   },
   "work": {
-    "title": "SELECTED WORK {count}",
+    "title": "Cases {count}",
     "years": "2025—26",
-    "sub": "Complete end-to-end systems, built as a one-man band: spec, tests and deploy.",
+    "sub": "What I've built and what I've changed. Each case says what was there before and what's left.",
     "letsTalk": {
-      "title": "LET'S TALK",
-      "intro": "To discuss collaborations or projects, send an email to",
+      "title": "FREE REVIEW",
+      "intro": "How much do you pay each month for tools? I'll review it for free.",
+      "cta": "Review my bill",
+      "mail": "Or write to me at",
       "email": "juanko.dev@gmail.com"
+    },
+    "antes": "Before",
+    "ahora": "Now",
+    "lab": {
+      "title": "Lab",
+      "sub": "Local AI, with no pay-per-use. This is where I test what I later bring to clients."
     }
   },
   "project": {
@@ -112,30 +307,30 @@
     "back": "Back to /Lobby"
   },
   "resume": {
-    "role": "Full Stack Developer",
+    "role": "AI Engineer · Product builder",
     "sub": "BSc in Computer Engineering · University of Alicante",
     "download": "Download PDF",
-    "updated": "UPDATED: SEP 2026",
+    "updated": "UPDATED: DEC 2026",
     "contacto": {
       "title": "CONTACT",
       "location": "Alicante, Spain"
     },
     "perfil": {
       "title": "PROFILE",
-      "text": "I design and build complete end-to-end systems: from the written spec to the domain model, the API contract, the backend, the frontend and the cloud deployment. I run my own product in production with a real client, and I have built systems under regulatory compliance, with traceability and tamper-proof audit trails.",
-      "text2": "I work spec-first, test-driven, with API contracts as the source of truth, versioned migrations and continuous deployment. I ship AI models in real product, local inference included, and I set up agent systems with control harnesses. My earlier background in Marketing and Advertising adds product and analytics judgement."
+      "text": "I build and maintain software for businesses: custom systems, AI agents and open-source tools on servers the client owns, so they stop paying a fee for every user. I run my own product in production with a real client, and I've built systems subject to regulation, with an audit trail that can't be altered.",
+      "text2": "Before I wrote code I spent ten years in marketing, advertising and project management, in Colombia and the US. That's why I start from the business and the bill, and pick the technology after. I work from a written spec, with tests and continuous deployment, and I integrate AI models, local inference included, with agents kept under control."
     },
     "stack": {
       "title": "STACK",
       "items": [
-        "TypeScript",
-        "Next.js / React",
-        "Python",
-        "FastAPI / Node",
-        "PostgreSQL",
-        "Docker / Cloud",
-        "LLM & local inference",
-        "Agents & RAG"
+        "AI agents and RAG",
+        "Local inference (llama.cpp, MLX)",
+        "n8n and automation",
+        "TypeScript · Next.js · Astro",
+        "Python · FastAPI",
+        "Node · PostgreSQL",
+        "Docker · Linux",
+        "Self-hosted open source"
       ]
     },
     "proyectos": {
@@ -144,7 +339,7 @@
         {
           "name": "MenuUnfolded",
           "kind": "QR digital menu SaaS for restaurants",
-          "dates": "2026 – PRESENT",
+          "dates": "OCT 2024 – PRESENT",
           "link": "menuunfolded.com",
           "bullets": [
             "Digitises restaurant menus through QR codes: admin panel, scan analytics and a freemium subscription with a payment gateway.",
@@ -152,6 +347,31 @@
           ],
           "tech": "Next.js · TypeScript · FastAPI · PostgreSQL + Alembic · JWT · Stripe · SSE",
           "extra": "In production with a real client · ~100 daily visits"
+        },
+        {
+          "name": "Cuquita Restaurant",
+          "kind": "Website for a Colombian restaurant in Pennsylvania",
+          "dates": "SEP 2026 – PRESENT",
+          "link": "",
+          "bullets": [
+            "Replaces a WordPress, Elementor and HostGator build with a bilingual static site, with no paid platforms.",
+            "The menu is generated from the MenuUnfolded API and cached on disk, so an outage of that API never ships an empty menu."
+          ],
+          "tech": "Astro 7 · TypeScript · Vitest + Playwright",
+          "extra": "CI blocks any change over 40 KB of HTML, 25 of CSS or 15 of JS"
+        },
+        {
+          "name": "NuxoAsist",
+          "kind": "Working-time tracking and clock-in system",
+          "dates": "JAN – JUN 2026",
+          "link": "",
+          "bullets": [
+            "Time registry aligned with Spanish labour regulation: clock-ins, breaks, overtime, absences, schedules with validity ranges and export for labour inspection.",
+            "Fixing an entry never destroys the previous one: it is kept in an append-only audit trail with author, date and a mandatory reason.",
+            "A single Docker service with its own database, email and automatic backups: no Firebase, SendGrid or Vercel."
+          ],
+          "tech": "Node 22 + Fastify 5 · React 19 + Tailwind · PostgreSQL 16 · OpenAPI 3.1 (36 endpoints) · node-cron",
+          "extra": "178 tests with Vitest"
         },
         {
           "name": "Loomcast",
@@ -164,18 +384,6 @@
           ],
           "tech": "Layered FastAPI · Astro + Svelte · llama.cpp · ComfyUI · Whisper/MLX · ffmpeg",
           "extra": "Benchmarking that cut rendering from hours to ~1.5 min per video"
-        },
-        {
-          "name": "NuxoAsist",
-          "kind": "Working-time tracking and clock-in system",
-          "dates": "JAN – JUN 2026",
-          "link": "",
-          "bullets": [
-            "Time registry aligned with Spanish labour regulation: clock-ins, breaks, overtime, absences, schedules with validity ranges and export for labour inspection.",
-            "Fixing an entry never destroys the previous one: it is kept in an append-only audit trail with author, date and a mandatory reason."
-          ],
-          "tech": "Node 22 + Fastify 5 · React 19 + Tailwind · PostgreSQL 16 · OpenAPI 3.1 (36 endpoints) · node-cron",
-          "extra": "178 tests with Vitest"
         },
         {
           "name": "MindCheck",
@@ -209,10 +417,187 @@
       "title": "EXTRA",
       "items": [
         "Spanish (native) · English (fluent technical reading and documentation)",
-        "Open to a curricular or extracurricular internship agreement with the UA",
-        "Ten previous years in digital marketing, eCommerce and project management (Colombia and the US, 2006–2023)",
-        "Immediate availability, geographic mobility and a category B driving licence"
+        "Ten previous years in marketing, advertising and project management (Colombia and the US, 2006–2023)",
+        "Alicante, Spain · remote work"
       ]
     }
+  },
+  "meta": {
+    "imagenAlt": "Juan Gutiérrez — AI engineer and product builder",
+    "lobby": {
+      "title": "Stop renting your software — Juan Gutiérrez, AI engineer",
+      "description": "Stop renting your software. I set up the same tools on a server in your name and stay on to maintain them, so your bill goes down. Free review.",
+      "social": "Same tools. Your server. Lower bill. Free review."
+    },
+    "info": {
+      "title": "About — Juan Gutiérrez, AI engineer in Alicante",
+      "description": "AI engineer and product builder in Alicante, Spain. I build your company's software, leave it on a server in your name and stay on to maintain it.",
+      "social": "AI engineer and product builder. Business software on a server in your name, maintained."
+    },
+    "work": {
+      "title": "Cases — Juan Gutiérrez, AI engineer",
+      "description": "Cases: what was there before and what was left. Websites and systems that stopped depending on paid platforms, plus the local AI lab.",
+      "social": "Cases: what was there before and what was left, plus the local AI lab."
+    },
+    "resume": {
+      "title": "Resume — Juan Gutiérrez, AI engineer",
+      "description": "Resume of Juan Gutiérrez, AI engineer and product builder: profile, stack, projects and education. Web version and PDF download.",
+      "social": "Profile, stack, projects and education. Web version and PDF download."
+    },
+    "legal": {
+      "title": "Legal notice and privacy — Juan Gutiérrez",
+      "description": "Who is behind juanko.com and what data I handle: no cookies, no analytics, no ads. Only what you send me by email.",
+      "social": "Who is behind juanko.com and what data I handle. No cookies, no analytics, no ads."
+    },
+    "guias": {
+      "title": "Guides to stop renting your software — Juan Gutiérrez",
+      "description": "Short guides to running your tools on your own server: which cloud to choose, what is really free and what the fine print says. With checked facts.",
+      "social": "Which cloud to choose, what is really free and what the fine print says."
+    },
+    "guiaOracleAws": {
+      "title": "Oracle or AWS: which free tier really lasts?",
+      "description": "Oracle's free tier doesn't expire; the AWS one, for new accounts, lasts six months. A comparison with official facts and my experience since 2020.",
+      "social": "Oracle's doesn't expire; the AWS one lasts six months. Official facts and my experience since 2020."
+    },
+    "guiaNubes": {
+      "title": "AWS, Azure or Oracle: which cloud for a small business?",
+      "description": "Which cloud suits a small business: starting credit, free server, outbound data and what happens when the free part ends on AWS, Azure and Oracle.",
+      "social": "Credit, free server, outbound data and what happens when the free part ends."
+    }
+  },
+  "legal": {
+    "badge": "Legal",
+    "title": "Legal notice and privacy",
+    "sub": "Who is behind this website and what I do with your data. No cookies, no analytics, no ads.",
+    "actualizado": "Updated on 11 December 2026.",
+    "pendiente": "pending",
+    "titular": {
+      "titulo": "Who I am",
+      "nombre": "Owner",
+      "nif": "Tax ID (NIF)",
+      "domicilio": "Address",
+      "correo": "Email",
+      "actividad": "Activity",
+      "actividadValor": "Software development and technical consulting: I review what a company pays for software, replace it with tools on a server of its own and maintain them."
+    },
+    "aviso": {
+      "titulo": "Legal notice",
+      "bloques": [
+        {
+          "h": "Using this website",
+          "p": [
+            "You can read, link to and share what's here. The texts, design and code are mine unless stated otherwise. To copy or reuse them, ask me first."
+          ]
+        },
+        {
+          "h": "Third-party trademarks",
+          "p": [
+            "Microsoft 365, Google Workspace, Shopify and the other platforms named on this website are trademarks of their owners. I mention them only to describe what a company uses: I have no relationship with them and they don't endorse me."
+          ]
+        },
+        {
+          "h": "The platform lookup",
+          "p": [
+            "The result is indicative. It comes from the domain's public DNS data and may be wrong or incomplete: it can't see what the website uses inside, nor which plan each company pays for. It is not an audit and doesn't say how much anyone pays."
+          ]
+        },
+        {
+          "h": "Prices and figures",
+          "p": [
+            "The prices on the home page are the ones I charge today and may change. The one that counts is the written quote I send you.",
+            "“Up to −90%” is the largest saving I've achieved in a real case. Every company starts from a different bill: how much yours drops is what the review finds out."
+          ]
+        },
+        {
+          "h": "Links to other websites",
+          "p": [
+            "I link to GitHub, LinkedIn and other sites. What's on them doesn't depend on me."
+          ]
+        },
+        {
+          "h": "Governing law",
+          "p": [
+            "This website is governed by Spanish law, in particular Law 34/2002 on information society services (LSSI)."
+          ]
+        }
+      ]
+    },
+    "privacidad": {
+      "titulo": "Privacy",
+      "bloques": [
+        {
+          "h": "In short",
+          "p": [
+            "This website uses no cookies, no analytics, no ads and no forms. I only handle the data you send me by email. I am the data controller, with the details above."
+          ]
+        },
+        {
+          "h": "When you write to me",
+          "p": [
+            "I receive your name, your email address and whatever you tell me, which may include your company's domain and tools. I use them to reply, to prepare the review or the quote and, if we work together, for the project and its invoice.",
+            "I do so because you ask me to (Article 6(1)(b) GDPR) and, for invoices, because the law requires it (Article 6(1)(c)). If we don't end up working together, I delete the conversation one year after the last message. Invoices are kept for as long as the law requires."
+          ]
+        },
+        {
+          "h": "Who else sees them",
+          "p": [
+            "I don't sell or share your data. It only passes through the services that make this work: email is handled by Gmail, from Google, and the website runs on an Oracle Cloud server in São Paulo (Brazil). Google participates in the EU-US Data Privacy Framework and Oracle applies the European Commission's standard contractual clauses: these are the safeguards the GDPR requires for data to leave the EU."
+          ]
+        },
+        {
+          "h": "Server logs",
+          "p": [
+            "Like any web server, mine records each visit: the IP address, the date, the page requested and the browser. This is for security and fixing problems (legitimate interest, Article 6(1)(f) GDPR), and it is deleted automatically after two weeks."
+          ]
+        },
+        {
+          "h": "The platform lookup",
+          "p": [
+            "The domain you type never reaches me. Your browser looks it up directly in Cloudflare's public DNS and, if that fails, in Google's, which see your IP address and the domain as in any DNS lookup.",
+            "For the limit of 5 lookups a day, your browser keeps the domains you've looked up and the time in its local storage. They never leave it and are discarded after 24 hours; you can delete them sooner by clearing this site's data in your browser."
+          ]
+        },
+        {
+          "h": "What your browser keeps",
+          "p": [
+            "Besides the lookup counter, only the language you choose. They aren't cookies and can't track you: they make the website work the way you asked, which is why no consent is needed."
+          ]
+        },
+        {
+          "h": "Fonts",
+          "p": [
+            "The website's fonts load from Google Fonts, so your browser requests the files from Google, which sees your IP address."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You can ask me to access, correct or delete your data, object to its use, restrict it or take it with you. Write to me at {correo} and I'll reply within a month. If you think I haven't handled it properly, you can complain to the Spanish Data Protection Agency ({aepd})."
+          ]
+        }
+      ]
+    }
+  },
+  "guias": {
+    "titulo": "Guides to stop renting.",
+    "sub": "Short answers, with facts checked on the official websites and what I've learned from setting it up myself.",
+    "portada": "The doubts before switching.",
+    "todas": "See all guides",
+    "corta": "Short answer",
+    "comprobado": "Facts checked on",
+    "fuentes": "Sources",
+    "fin": "Which platforms does your website use?",
+    "items": [
+      {
+        "pagina": "guiaOracleAws",
+        "q": "Oracle or AWS: which free tier really lasts?",
+        "r": "Oracle. It doesn't expire and includes servers. The AWS one, for new accounts, is a six-month trial."
+      },
+      {
+        "pagina": "guiaNubes",
+        "q": "AWS, Azure or Oracle: which cloud suits a small business?",
+        "r": "It depends on what you already use. To host your tools while spending as little as possible, Oracle."
+      }
+    ]
   }
 }

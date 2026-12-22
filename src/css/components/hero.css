@@ -73,3 +73,19 @@
     animation: none;
   }
 }
+
+/* El mismo lienzo detrás de la cabecera de Info y Work: ocupa la parte alta
+   de la página y se funde hacia abajo. */
+.c-main:has(> .c-fondo-cabecera) {
+  position: relative;
+  isolation: isolate;
+}
+
+.c-fondo-cabecera {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(80svh, 46rem);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+}

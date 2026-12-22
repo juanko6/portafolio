@@ -1,6 +1,16 @@
-import { readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { defineConfig } from "vite";
+import { execFile } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { promisify } from "node:util";
+import { defineConfig, preview } from "vite";
 
 /* El sitio es estático: el navegador no puede listar un directorio, así que
    la lectura de `public/img/work/<slug>/` ocurre aquí, en el build. El módulo
@@ -110,13 +120,158 @@ function capturasDeTrabajo() {
     },
   };
 }
+
+/* ── Rutas limpias y prerenderizado ────────────────────────────────────────
+
+   Cada página tiene una dirección por idioma: /info en español y /en/info en
+   inglés (el JS saca el idioma de la ruta, ver src/js/i18n/index.js).
+
+   rutasLimpias() hace que el servidor de desarrollo y `vite preview` respondan
+   a esas direcciones como lo hace nginx en producción: /info sirve info.html,
+   y /en/info sirve en dev el mismo info.html (el JS pinta el inglés) y en
+   preview el /en/info/index.html que deja el prerenderizado.
+
+   prerenderizar() corre al final de `vite build`: sirve dist/ con preview,
+   abre cada página en cada idioma en Chrome sin ventana y guarda el HTML ya
+   pintado. Así los buscadores y las redes que no ejecutan JS leen el
+   contenido y el <head> de su idioma. En el navegador, page.js lo vuelve a
+   pintar al cargar (ver el estilo de #app[data-prerender] en cada .html).
+   Necesita Chrome (CHROME=/ruta si no está en /Applications); PRERENDER=0 lo
+   salta. El build se hace siempre en local, ver deploy/publish.sh. */
+
+const PAGINAS = [
+  ["/", "index.html"],
+  ["/info", "info.html"],
+  ["/work", "work.html"],
+  ["/resume", "resume.html"],
+  ["/legal", "legal.html"],
+  ["/guias", "guias.html"],
+  ["/guias/oracle-vs-aws-gratis", "guias/oracle-vs-aws-gratis.html"],
+  ["/guias/aws-azure-oracle", "guias/aws-azure-oracle.html"],
+];
+
+/* Dónde queda la versión inglesa de cada página dentro de dist/. */
+const ficheroIngles = (ruta) =>
+  ruta === "/" ? "en/index.html" : `en${ruta}/index.html`;
+
+function rutasLimpias() {
+  const middleware =
+    ({ prerenderizado }) =>
+    (req, _res, next) => {
+      const [camino, query] = req.url.split("?");
+      const m = camino.match(/^(\/en(?=\/|$))?(\/.*?)?\/?$/);
+      const ruta = m?.[2] || "/";
+      const pagina = PAGINAS.find(([r]) => r === ruta);
+      if (!pagina || (!m[1] && ruta === "/")) return next();
+      const fichero =
+        m[1] && prerenderizado ? `/${ficheroIngles(ruta)}` : `/${pagina[1]}`;
+      req.url = fichero + (query ? `?${query}` : "");
+      next();
+    };
+  return {
+    name: "rutas-limpias",
+    /* Con llaves: si el hook devuelve una función, Vite la toma por un
+       middleware que montar después de los suyos. */
+    configureServer(server) {
+      server.middlewares.use(middleware({ prerenderizado: false }));
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware({ prerenderizado: true }));
+    },
+  };
+}
+
+const CHROME =
+  process.env.CHROME ||
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+async function pintar(url, perfil) {
+  const { stdout } = await promisify(execFile)(
+    CHROME,
+    [
+      "--headless",
+      "--disable-gpu",
+      "--no-sandbox",
+      `--user-data-dir=${perfil}`,
+      "--window-size=1280,900",
+      "--virtual-time-budget=4000",
+      "--dump-dom",
+      url,
+    ],
+    { maxBuffer: 32 * 1024 * 1024 }
+  );
+  const html = stdout.trim();
+  /* page.js pinta <main class="c-main">, y algunas páginas le añaden su
+     clase (c-main legal). */
+  if (!/<main class="c-main[ "]/.test(html)) {
+    throw new Error(`prerender: ${url} salió sin contenido`);
+  }
+  /* --dump-dom no incluye el doctype. data-prerender oculta el contenido
+     hasta que el JS lo vuelve a pintar. */
+  return `<!doctype html>\n${html.replace(
+    '<div id="app">',
+    '<div id="app" data-prerender="">'
+  )}\n`;
+}
+
+function prerenderizar() {
+  let salida;
+  return {
+    name: "prerender",
+    apply: "build",
+    configResolved(config) {
+      salida = resolve(config.root, config.build.outDir);
+    },
+    async closeBundle() {
+      if (process.env.PRERENDER === "0") return;
+      if (!existsSync(CHROME)) {
+        throw new Error(
+          `prerender: no encuentro Chrome en ${CHROME} (exporta CHROME=/ruta, o PRERENDER=0 para saltarlo)`
+        );
+      }
+      const servidor = await preview({
+        preview: { port: 4179, strictPort: true },
+        logLevel: "warn",
+      });
+      const base = servidor.resolvedUrls.local[0].replace(/\/$/, "");
+      const perfil = mkdtempSync(join(tmpdir(), "prerender-"));
+      try {
+        for (const [ruta, fichero] of PAGINAS) {
+          for (const lang of ["es", "en"]) {
+            const html = await pintar(
+              `${base}/${fichero}?lang=${lang}`,
+              perfil
+            );
+            const destino = join(
+              salida,
+              lang === "es" ? fichero : ficheroIngles(ruta)
+            );
+            mkdirSync(dirname(destino), { recursive: true });
+            writeFileSync(destino, html);
+          }
+        }
+      } finally {
+        await servidor.close();
+        rmSync(perfil, { recursive: true, force: true });
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [capturasDeTrabajo()],
+  plugins: [capturasDeTrabajo(), rutasLimpias(), prerenderizar()],
   input: {
     main: resolve(import.meta.dirname, "index.html"),
     info: resolve(import.meta.dirname, "info.html"),
     work: resolve(import.meta.dirname, "work.html"),
     resume: resolve(import.meta.dirname, "resume.html"),
+    legal: resolve(import.meta.dirname, "legal.html"),
+    guias: resolve(import.meta.dirname, "guias.html"),
+    guiaOracleAws: resolve(
+      import.meta.dirname,
+      "guias/oracle-vs-aws-gratis.html"
+    ),
+    guiaNubes: resolve(import.meta.dirname, "guias/aws-azure-oracle.html"),
     notfound: resolve(import.meta.dirname, "404.html"),
   },
   build: {

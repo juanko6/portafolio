@@ -3,39 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Juan Gutiérrez — Currículum</title>
+    <title>Currículum — Juan Gutiérrez, ingeniero de IA</title>
     <meta
       name="description"
-      content="Currículum de Juan Gutiérrez, desarrollador full stack: perfil, stack, experiencia, proyectos y formación. Versión web y descarga en PDF."
+      content="Currículum de Juan Gutiérrez, ingeniero de IA y product builder: perfil, stack, proyectos y formación. Versión web y descarga en PDF."
     />
     <meta name="author" content="Juan Gutiérrez" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#20150e" />
     <link rel="canonical" href="https://juanko.com/resume" />
+    <link rel="alternate" hreflang="es" href="https://juanko.com/resume" />
+    <link rel="alternate" hreflang="en" href="https://juanko.com/en/resume" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://juanko.com/resume"
+    />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Juan Gutiérrez" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://juanko.com/resume" />
-    <meta property="og:title" content="Juan Gutiérrez — Currículum" />
+    <meta
+      property="og:title"
+      content="Currículum — Juan Gutiérrez, ingeniero de IA"
+    />
     <meta
       property="og:description"
-      content="Perfil, stack, experiencia, proyectos y formación. Versión web y descarga en PDF."
+      content="Perfil, stack, proyectos y formación. Versión web y descarga en PDF."
     />
     <meta property="og:image" content="https://juanko.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Juan Gutiérrez — Full Stack Developer"
+      content="Juan Gutiérrez — Ingeniero de IA y product builder"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Juan Gutiérrez — Currículum" />
+    <meta
+      name="twitter:title"
+      content="Currículum — Juan Gutiérrez, ingeniero de IA"
+    />
     <meta
       name="twitter:description"
-      content="Perfil, stack, experiencia, proyectos y formación. Versión web y descarga en PDF."
+      content="Perfil, stack, proyectos y formación. Versión web y descarga en PDF."
     />
     <meta name="twitter:image" content="https://juanko.com/og-image.png" />
 
@@ -48,6 +61,21 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/css/app.css" />
+    <!-- El build deja el contenido ya pintado dentro de #app para buscadores
+         y redes; se oculta hasta que el JS lo vuelve a pintar, para que el
+         titular no aparezca entero y luego se anime. Sin JS se ve tal cual. -->
+    <style>
+      #app[data-prerender] {
+        visibility: hidden;
+      }
+    </style>
+    <noscript>
+      <style>
+        #app[data-prerender] {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="app"></div>

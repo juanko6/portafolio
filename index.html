@@ -3,15 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Juan Gutiérrez — Desarrollador Full Stack</title>
+    <title>
+      Deja de alquilar tu software — Juan Gutiérrez, ingeniero de IA
+    </title>
     <meta
       name="description"
-      content="Desarrollador Full Stack en último curso de Ingeniería Informática. Diseño y construyo sistemas completos de extremo a extremo, del dominio al despliegue en cloud."
+      content="Deja de alquilar tu software. Monto las mismas herramientas en un servidor a tu nombre y me quedo a mantenerlas, para que la factura baje. Revisión gratis."
     />
     <meta name="author" content="Juan Gutiérrez" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#20150e" />
     <link rel="canonical" href="https://juanko.com/" />
+    <link rel="alternate" hreflang="es" href="https://juanko.com/" />
+    <link rel="alternate" hreflang="en" href="https://juanko.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://juanko.com/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Juan Gutiérrez" />
@@ -20,28 +25,28 @@
     <meta property="og:url" content="https://juanko.com/" />
     <meta
       property="og:title"
-      content="Juan Gutiérrez — Desarrollador Full Stack"
+      content="Deja de alquilar tu software — Juan Gutiérrez, ingeniero de IA"
     />
     <meta
       property="og:description"
-      content="Diseño y construyo sistemas completos de extremo a extremo. Producto propio en producción. Disponible para prácticas y remote en España."
+      content="Mismas herramientas. Servidor tuyo. Factura más baja. Revisión gratis."
     />
     <meta property="og:image" content="https://juanko.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Juan Gutiérrez — Full Stack Developer"
+      content="Juan Gutiérrez — Ingeniero de IA y product builder"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Juan Gutiérrez — Desarrollador Full Stack"
+      content="Deja de alquilar tu software — Juan Gutiérrez, ingeniero de IA"
     />
     <meta
       name="twitter:description"
-      content="Diseño y construyo sistemas completos de extremo a extremo. Producto propio en producción."
+      content="Mismas herramientas. Servidor tuyo. Factura más baja. Revisión gratis."
     />
     <meta name="twitter:image" content="https://juanko.com/og-image.png" />
 
@@ -54,6 +59,132 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/css/app.css" />
+    <!-- El build deja el contenido ya pintado dentro de #app para buscadores
+         y redes; se oculta hasta que el JS lo vuelve a pintar, para que el
+         titular no aparezca entero y luego se anime. Sin JS se ve tal cual. -->
+    <style>
+      #app[data-prerender] {
+        visibility: hidden;
+      }
+    </style>
+    <noscript>
+      <style>
+        #app[data-prerender] {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
+
+    <!-- Datos estructurados: quién eres y qué ofreces, para buscadores y
+         asistentes de IA. Solo lo que dice la propia web; sin precios
+         inventados ni valoraciones. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://juanko.com/#web",
+            "url": "https://juanko.com/",
+            "name": "Juan Gutiérrez",
+            "inLanguage": ["es", "en"],
+            "publisher": {
+              "@id": "https://juanko.com/#juan"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://juanko.com/#juan",
+            "name": "Juan Gutiérrez",
+            "jobTitle": "Ingeniero de IA · Product builder",
+            "url": "https://juanko.com/",
+            "image": "https://juanko.com/og-image.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Alicante",
+              "addressCountry": "ES"
+            },
+            "knowsLanguage": ["es", "en"],
+            "knowsAbout": [
+              "Agentes de IA",
+              "RAG",
+              "Inferencia en local",
+              "n8n",
+              "Software libre autoalojado",
+              "Docker",
+              "Next.js",
+              "FastAPI",
+              "PostgreSQL"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/juanko6",
+              "https://github.com/juanko6"
+            ]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://juanko.com/#servicio",
+            "name": "Juan Gutiérrez — Ingeniero de IA y product builder",
+            "url": "https://juanko.com/",
+            "image": "https://juanko.com/og-image.png",
+            "description": "Monto las mismas herramientas que hoy alquilas en un servidor a tu nombre, o las construyo a medida, y me quedo a mantenerlas para que la factura baje.",
+            "founder": {
+              "@id": "https://juanko.com/#juan"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Alicante",
+              "addressCountry": "ES"
+            },
+            "areaServed": [
+              {
+                "@type": "Country",
+                "name": "España"
+              },
+              {
+                "@type": "Country",
+                "name": "Colombia"
+              }
+            ],
+            "availableLanguage": ["es", "en"],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Servicios",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "name": "Revisión de la factura",
+                  "price": "0",
+                  "priceCurrency": "EUR",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Revisión de lo que pagas cada mes en programas y plataformas"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Auditoría",
+                  "price": "30",
+                  "priceCurrency": "EUR",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Auditoría de web, servidores, cuentas y protección de datos"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Baja la factura",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Migración a software libre en un servidor a tu nombre, o desarrollo a medida, con mantenimiento"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

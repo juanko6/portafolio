@@ -6,7 +6,7 @@ const CHEVRON =
   '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 export function mount(el, { project }) {
-  el.className = "work-card";
+  el.className = "work-card m-entra";
   const content = getProjectContent(project, getLang());
 
   const detail = document.createElement("div");
@@ -64,7 +64,55 @@ export function mount(el, { project }) {
 
   head.append(title, meta);
 
-  el.append(head, actions, detail);
+  const cambio = buildCambio(project, content);
+  el.append(...[head, cambio, actions, detail].filter(Boolean));
+}
+
+/* Antes → ahora, siempre a la vista: las plataformas que había, tachadas (la
+   raya se dibuja al entrar en pantalla), y lo que quedó. */
+function buildCambio(project, content) {
+  const antes = content.antes ?? project.antes ?? [];
+  if (!content.ahora && !antes.length) return null;
+
+  const p = document.createElement("p");
+  p.className = "work-card__cambio";
+
+  if (antes.length) {
+    const lista = document.createElement("span");
+    lista.className = "work-card__antes";
+    lista.append(srText(`${t("work.antes")}: `));
+    antes.forEach((nombre, k) => {
+      const s = document.createElement("s");
+      s.className = "m-tacha";
+      s.style.setProperty("--k", k);
+      s.textContent = nombre;
+      lista.append(s);
+    });
+    p.append(lista);
+  }
+
+  /* La flecha va dentro del «ahora» para que nunca se quede sola en una línea. */
+  if (content.ahora) {
+    const ahora = document.createElement("span");
+    ahora.className = "work-card__ahora";
+    if (antes.length) {
+      const flecha = document.createElement("span");
+      flecha.className = "work-card__flecha";
+      flecha.setAttribute("aria-hidden", "true");
+      flecha.textContent = "→ ";
+      ahora.append(flecha, srText(`${t("work.ahora")}: `));
+    }
+    ahora.append(content.ahora);
+    p.append(ahora);
+  }
+  return p;
+}
+
+function srText(texto) {
+  const span = document.createElement("span");
+  span.className = "u-sr";
+  span.textContent = texto;
+  return span;
 }
 
 function makeLink(label, href) {
