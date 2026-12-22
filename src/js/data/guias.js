@@ -40,6 +40,11 @@ const VERCEL = "https://vercel.com/pricing";
 const VERCEL_TERMINOS = "https://vercel.com/legal/terms";
 const RESEND = "https://resend.com/pricing";
 const HETZNER = "https://www.hetzner.com/cloud/cost-optimized/";
+const OVH = "https://www.ovhcloud.com/es-es/vps/";
+const ROVIDEV = "https://rovidev.com/blog/n8n-precios-cloud-vs-self-host.html";
+const ALLADO = "https://www.allado.es/vps-gestionado/";
+const SERVIDOR_ADMIN = "https://www.servidordedicadoadministrado.com/";
+const AISECURITY = "https://aisecurity.es/soporte-tecnico";
 
 export const GUIAS = {
   guiaOracleAws: {
@@ -627,7 +632,7 @@ export const GUIAS = {
                 ["Dónde están tus datos", "En su cuenta", "En la tuya"],
               ],
             },
-            "Como referencia, un servidor de 2 núcleos y 4 GB en Hetzner cuesta desde 5,99 € al mes sin IVA, aunque el día que lo miré estaba agotado. En Oracle hay [servidores gratuitos sin caducidad](guiaOracleAws).",
+            "Los precios en España están en [¿Cuánto cuesta migrar a un servidor propio?](guiaCoste) Como referencia, un servidor de 2 núcleos y 4 GB en Hetzner cuesta desde 5,99 € al mes sin IVA, aunque el día que lo miré estaba agotado. En Oracle hay [servidores gratuitos sin caducidad](guiaOracleAws).",
           ],
         },
         {
@@ -741,7 +746,7 @@ export const GUIAS = {
                 ["Where your data is", "In their account", "In yours"],
               ],
             },
-            "For reference, a server with 2 cores and 4 GB at Hetzner costs from €5.99 a month before VAT, although it was out of stock the day I checked. Oracle has [free servers that don't expire](guiaOracleAws).",
+            "Prices in Spain are in [How much does it cost to move to your own server?](guiaCoste) For reference, a server with 2 cores and 4 GB at Hetzner costs from €5.99 a month before VAT, although it was out of stock the day I checked. Oracle has [free servers that don't expire](guiaOracleAws).",
           ],
         },
         {
@@ -987,6 +992,228 @@ export const GUIAS = {
       ],
       fuentes: [
         ["TeamViewer: renewal and cancellation (in Spanish)", TEAMVIEWER],
+      ],
+    },
+  },
+
+  guiaCoste: {
+    comprobado: "2026-12-22",
+    es: {
+      titulo: "¿Cuánto cuesta migrar a un servidor propio?",
+      corta:
+        "En España, instalar una herramienta en tu servidor ronda los 250 a 600 €, una sola vez. Después pagas el servidor, desde unos 4 € al mes, y quien lo mantenga, entre 15 y 69 € al mes. Si solo quieres quitarte una cuota pequeña, puede que no compense.",
+      partes: [
+        {
+          h: "Lo que se cobra en España",
+          b: [
+            {
+              cab: ["", "Precio publicado", "Qué incluye"],
+              filas: [
+                [
+                  "Servidor",
+                  "3,81 € al mes con 4 GB, 7,21 € con 8 GB",
+                  "La máquina, con una copia semanal",
+                ],
+                [
+                  "Instalar una herramienta",
+                  "250 a 600 €, una vez",
+                  "n8n con conexión segura, copias y usuarios",
+                ],
+                [
+                  "Mudar un servidor que ya tienes",
+                  "49 € o de 150 a 300 €, según la empresa",
+                  "El traslado, una vez revisado el servidor de origen",
+                ],
+                [
+                  "Mantenimiento",
+                  "15 € o 69 € al mes, según la empresa",
+                  "Desde parches y copias hasta que alguien lo lleve por ti",
+                ],
+                [
+                  "Horas sueltas",
+                  "30 a 45 € la hora",
+                  "Lo que no entra en lo anterior",
+                ],
+              ],
+            },
+            "Son precios que varias empresas españolas publican en sus webs, y el servidor es de OVHcloud. No son los míos. Van sin IVA, salvo la instalación y las horas sueltas, donde no todas las webs lo aclaran.",
+          ],
+        },
+        {
+          h: "Un ejemplo con tres herramientas",
+          b: [
+            "Una pyme quiere cambiar su automatización, su chat de soporte y su acceso remoto. Supongo que instalar cada una cuesta lo mismo que n8n, que caben en un servidor de 8 GB y que paga el mantenimiento de 69 €.",
+            {
+              fig: "barras",
+              max: 1800,
+              filas: [
+                ["Montarlo", "750–1.800 €", 1800],
+                ["Mantenerlo", "828 €", 828],
+                ["Servidor", "87 €", 87, true],
+              ],
+              pie: "Montarlo se paga una vez. El mantenimiento y el servidor, cada año.",
+            },
+            "El primer año sale entre 1.665 y 2.715 €. Los siguientes, unos 915 €.",
+            "Alquilar Zapier Team, Intercom Advanced para 3 agentes y TeamViewer Business son 3.888 $ más 394,80 € al año, todos los años. Los precios de cada una están en [¿Con qué sustituyo Zapier, Intercom o TeamViewer?](guiaSustituir)",
+          ],
+        },
+        {
+          h: "Cuándo no compensa",
+          b: [
+            "Si solo cambias una herramienta barata. Zapier Team cuesta 828 $ al año. El servidor y su mantenimiento, en el ejemplo, unos 915 €, y falta sumar la instalación. Ahí te diría que te quedes como estás.",
+            "La cuenta cambia cuando metes varias herramientas en el mismo servidor, porque el mantenimiento se paga una vez. También cuando tu cuota sube con cada persona que entra.",
+            "Si todavía usas planes gratuitos, calcula antes [cuánto te van a durar](guiaSaasServidor).",
+          ],
+        },
+        {
+          h: "Lo que hace subir el presupuesto",
+          b: [
+            {
+              ul: [
+                "**Los datos.** Pasar años de conversaciones o clientes cuesta más que empezar de cero.",
+                "**Las conexiones.** Cada programa que tenga que hablar con otro suma horas.",
+                "**Las paradas.** Si no puedes parar ni una hora, hay que preparar el cambio con más cuidado.",
+                "**La respuesta.** Que te atiendan de noche o en menos de una hora se paga aparte.",
+              ],
+            },
+          ],
+        },
+        {
+          h: "Qué pedir en el presupuesto",
+          b: [
+            {
+              ul: [
+                "Un precio cerrado por el cambio, no solo una tarifa por hora.",
+                "Qué incluye el mantenimiento, dónde se guardan las copias y si se prueba a recuperarlas.",
+                "El servidor y el dominio a tu nombre.",
+                "Cuánto costará el segundo año, con el IVA aparte.",
+              ],
+            },
+            "Conmigo se empieza por una revisión gratuita de lo que pagas. Si quieres que mire a fondo tu web, tus servidores y tus cuentas, la auditoría por escrito cuesta 30 €. El cambio va con presupuesto cerrado.",
+          ],
+        },
+      ],
+      fuentes: [
+        ["OVHcloud: precios de VPS", OVH],
+        ["Rovi Dev: coste de instalar n8n", ROVIDEV],
+        ["Allado: migración y gestión de VPS", ALLADO],
+        [
+          "Servidor Dedicado Administrado: planes, migración y horas",
+          SERVIDOR_ADMIN,
+        ],
+        ["AI Security: bolsas de horas de soporte", AISECURITY],
+        ["Zapier: precios", ZAPIER],
+        ["Intercom: precios", INTERCOM],
+        ["TeamViewer: precios", TEAMVIEWER],
+      ],
+    },
+    en: {
+      titulo: "How much does it cost to move to your own server?",
+      corta:
+        "In Spain, installing a tool on your server runs at about €250 to €600, once. After that you pay for the server, from about €4 a month, and for whoever maintains it, between €15 and €69 a month. If you only want to drop one small fee, it may not pay off.",
+      partes: [
+        {
+          h: "What it costs in Spain",
+          b: [
+            {
+              cab: ["", "Published price", "What it includes"],
+              filas: [
+                [
+                  "Server",
+                  "€3.81 a month with 4 GB, €7.21 with 8 GB",
+                  "The machine, with a weekly backup",
+                ],
+                [
+                  "Installing a tool",
+                  "€250 to €600, once",
+                  "n8n with a secure connection, backups and users",
+                ],
+                [
+                  "Moving a server you already have",
+                  "€49, or €150 to €300, depending on the company",
+                  "The move, once the original server has been reviewed",
+                ],
+                [
+                  "Maintenance",
+                  "€15 or €69 a month, depending on the company",
+                  "From patches and backups to someone running it for you",
+                ],
+                [
+                  "One-off hours",
+                  "€30 to €45 an hour",
+                  "Whatever the above doesn't cover",
+                ],
+              ],
+            },
+            "These are prices that several Spanish companies publish on their websites, and the server is from OVHcloud. They aren't mine. They are before VAT, except for installation and one-off hours, where not every website says.",
+          ],
+        },
+        {
+          h: "An example with three tools",
+          b: [
+            "A small business wants to replace its automation, its support chat and its remote access. I'm assuming each one costs the same to install as n8n, that they fit on an 8 GB server and that it pays for the €69 maintenance.",
+            {
+              fig: "barras",
+              max: 1800,
+              filas: [
+                ["Set-up", "€750–1,800", 1800],
+                ["Upkeep", "€828", 828],
+                ["Server", "€87", 87, true],
+              ],
+              pie: "Set-up is paid once. Upkeep and the server, every year.",
+            },
+            "The first year comes to between €1,665 and €2,715. The following ones, about €915.",
+            "Renting Zapier Team, Intercom Advanced for 3 agents and TeamViewer Business is $3,888 plus €394.80 a year, every year. The prices for each are in [What can I replace Zapier, Intercom or TeamViewer with?](guiaSustituir)",
+          ],
+        },
+        {
+          h: "When it doesn't pay off",
+          b: [
+            "If you only replace one cheap tool. Zapier Team costs $828 a year. The server and its maintenance, in the example, about €915, and that's before installation. In that case I'd tell you to stay as you are.",
+            "The sums change when you put several tools on the same server, because maintenance is paid once. Also when your fee goes up with every person who joins.",
+            "If you're still on free plans, first work out [how long they'll last](guiaSaasServidor).",
+          ],
+        },
+        {
+          h: "What pushes the quote up",
+          b: [
+            {
+              ul: [
+                "**Data.** Bringing over years of conversations or customers costs more than starting from scratch.",
+                "**Connections.** Every program that has to talk to another adds hours.",
+                "**Downtime.** If you can't stop for even an hour, the change needs more careful preparation.",
+                "**Response.** Support at night or within the hour is paid for separately.",
+              ],
+            },
+          ],
+        },
+        {
+          h: "What to ask for in the quote",
+          b: [
+            {
+              ul: [
+                "A fixed price for the change, not just an hourly rate.",
+                "What maintenance includes, where backups are kept and whether restoring them is tested.",
+                "The server and the domain in your name.",
+                "What the second year will cost, with VAT shown separately.",
+              ],
+            },
+            "With me it starts with a free review of what you pay. If you want me to look closely at your website, servers and accounts, the written audit costs €30. The change comes with a fixed quote.",
+          ],
+        },
+      ],
+      fuentes: [
+        ["OVHcloud: VPS pricing (in Spanish)", OVH],
+        ["Rovi Dev: cost of installing n8n (in Spanish)", ROVIDEV],
+        ["Allado: VPS migration and management (in Spanish)", ALLADO],
+        [
+          "Servidor Dedicado Administrado: plans, migration and hours (in Spanish)",
+          SERVIDOR_ADMIN,
+        ],
+        ["AI Security: support hour bundles (in Spanish)", AISECURITY],
+        ["Zapier: pricing", ZAPIER],
+        ["Intercom: pricing", INTERCOM],
+        ["TeamViewer: pricing (in Spanish)", TEAMVIEWER],
       ],
     },
   },

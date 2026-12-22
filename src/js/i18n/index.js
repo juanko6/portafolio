@@ -59,6 +59,7 @@ const RUTAS = {
   guias: "/guias",
   guiaOracleAws: "/guias/oracle-vs-aws-gratis",
   guiaNubes: "/guias/aws-azure-oracle",
+  guiaCoste: "/guias/cuanto-cuesta-servidor-propio",
   guiaSustituir: "/guias/alternativas-zapier-intercom-teamviewer",
   guiaSaasServidor: "/guias/saas-o-servidor-propio",
   guiaSuscripciones: "/guias/dejar-de-pagar-suscripciones",

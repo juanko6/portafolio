@@ -149,6 +149,10 @@ const PAGINAS = [
   ["/guias/oracle-vs-aws-gratis", "guias/oracle-vs-aws-gratis.html"],
   ["/guias/aws-azure-oracle", "guias/aws-azure-oracle.html"],
   [
+    "/guias/cuanto-cuesta-servidor-propio",
+    "guias/cuanto-cuesta-servidor-propio.html",
+  ],
+  [
     "/guias/alternativas-zapier-intercom-teamviewer",
     "guias/alternativas-zapier-intercom-teamviewer.html",
   ],
@@ -292,6 +296,10 @@ export default defineConfig({
     guiaSuscripciones: resolve(
       import.meta.dirname,
       "guias/dejar-de-pagar-suscripciones.html"
+    ),
+    guiaCoste: resolve(
+      import.meta.dirname,
+      "guias/cuanto-cuesta-servidor-propio.html"
     ),
     notfound: resolve(import.meta.dirname, "404.html"),
   },

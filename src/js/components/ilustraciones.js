@@ -74,6 +74,29 @@ const DIBUJOS = {
     <path class="il-suave" d="M272 262H440"/>
     <path class="il-cometa il-cometa--recta" pathLength="100" d="M272 262H440"/>`,
 
+  /* La balanza: a un lado las cuotas, al otro el servidor. */
+  guiaCoste: `
+    <path d="M240 96V272M196 272H284"/>
+    <g class="il-balanza">
+      <path d="M100 96H380"/>
+      <circle cx="240" cy="96" r="7"/>
+      <path d="M100 96L52 206M100 96L148 206M44 206H156"/>
+      ${[194, 176, 158]
+        .map((y) => `<rect x="70" y="${y - 6}" width="60" height="16" rx="8"/>`)
+        .join("")}
+      <g class="il-naranja">
+        <path d="M380 96L322 206M380 96L438 206M314 206H446"/>
+        ${[178, 152]
+          .map(
+            (y, i) => `
+        <rect x="342" y="${y}" width="76" height="22" rx="4"/>
+        <circle class="il-led" style="--i:${i}" cx="354" cy="${y + 11}" r="3.5"/>
+        <path d="M368 ${y + 11}h22"/>`
+          )
+          .join("")}
+      </g>
+    </g>`,
+
   /* La factura: las líneas que sobran se van tachando. */
   guiaSuscripciones: `
     <path d="${FACTURA}"/>
@@ -123,6 +146,7 @@ const VISTA = {
   guiaNubes: "0 0 480 320",
   guiaSustituir: "0 0 480 320",
   guiaSaasServidor: "10 25 450 300",
+  guiaCoste: "18 30 450 300",
   guiaSuscripciones: "24 9 432 288",
 };
 

@@ -478,6 +478,11 @@
       "title": "How do I stop paying for software subscriptions?",
       "description": "Four steps to cut your software bill: get the full list, decide tool by tool, watch the renewal dates and change one at a time.",
       "social": "Four steps: get the list, decide, watch the renewals and change one at a time."
+    },
+    "guiaCoste": {
+      "title": "How much does it cost to move to your own server?",
+      "description": "Prices published in Spain for installing, moving and maintaining your own server, an example with three tools and when switching does not pay off.",
+      "social": "Prices published in Spain, an example with three tools and when it does not pay off."
     }
   },
   "legal": {
@@ -617,6 +622,11 @@
         "pagina": "guiaOracleAws",
         "q": "Oracle or AWS: which free tier really lasts?",
         "r": "Oracle. It doesn't expire and includes servers. The AWS one, for new accounts, is a six-month trial."
+      },
+      {
+        "pagina": "guiaCoste",
+        "q": "How much does it cost to move to your own server?",
+        "r": "€250 to €600 to install each tool, plus the server and its maintenance. For a single small fee, it doesn't pay off."
       },
       {
         "pagina": "guiaSuscripciones",

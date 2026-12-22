@@ -77,6 +77,7 @@ for f in index.html info.html work.html resume.html legal.html 404.html \
     guias.html guias/oracle-vs-aws-gratis.html guias/aws-azure-oracle.html \
     en/guias/index.html en/guias/oracle-vs-aws-gratis/index.html \
     en/guias/aws-azure-oracle/index.html \
+    guias/cuanto-cuesta-servidor-propio.html en/guias/cuanto-cuesta-servidor-propio/index.html \
     guias/alternativas-zapier-intercom-teamviewer.html en/guias/alternativas-zapier-intercom-teamviewer/index.html \
     guias/saas-o-servidor-propio.html en/guias/saas-o-servidor-propio/index.html \
     guias/dejar-de-pagar-suscripciones.html en/guias/dejar-de-pagar-suscripciones/index.html \

@@ -20,6 +20,7 @@ const PAGINAS = [
   "guias",
   "guiaOracleAws",
   "guiaNubes",
+  "guiaCoste",
   "guiaSustituir",
   "guiaSaasServidor",
   "guiaSuscripciones",

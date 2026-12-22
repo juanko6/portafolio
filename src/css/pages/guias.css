@@ -333,6 +333,7 @@
 }
 
 .il-oracle .il-led,
+.il-naranja .il-led,
 .il-naranja .il-gota {
   fill: var(--color-glow);
 }
@@ -420,6 +421,11 @@
     animation: il-sube 6s ease-in-out calc(var(--i) * 0.35s) infinite;
   }
 
+  .il-balanza {
+    transform-origin: 240px 96px;
+    animation: il-balancea 5s ease-in-out infinite alternate;
+  }
+
   .il-tacha {
     animation: il-tacha 6s ease-in-out calc(var(--i) * 0.6s) infinite;
   }
@@ -458,6 +464,15 @@
   }
   80% {
     transform: scaleY(0.12);
+  }
+}
+
+@keyframes il-balancea {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
   }
 }
 
@@ -626,7 +641,7 @@
 
 /* Nombres más largos que los de las nubes, y una punta visible en el cero. */
 .fig-barras .fig-meses__fila {
-  grid-template-columns: 6.5rem minmax(0, 1fr) 5rem;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 7rem;
 }
 
 .fig-barras .fig-meses__barra {
@@ -634,7 +649,7 @@
 }
 
 .fig-barras .fig-meses__eje {
-  margin-inline: calc(6.5rem + var(--space-4)) calc(5rem + var(--space-4));
+  margin-inline: calc(6.5rem + var(--space-4)) calc(7rem + var(--space-4));
 }
 
 .fig-barras__fila--destaca .fig-meses__barra {

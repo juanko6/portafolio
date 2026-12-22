@@ -478,6 +478,11 @@
       "title": "¿Cómo dejo de pagar suscripciones de software?",
       "description": "Cuatro pasos para bajar la factura de software: sacar la lista, decidir herramienta por herramienta, vigilar la renovación y cambiar de una en una.",
       "social": "Cuatro pasos: sacar la lista, decidir, vigilar la renovación y cambiar de una en una."
+    },
+    "guiaCoste": {
+      "title": "¿Cuánto cuesta migrar a un servidor propio?",
+      "description": "Precios publicados en España para instalar, mudar y mantener un servidor propio, un ejemplo con tres herramientas y cuándo no compensa cambiar.",
+      "social": "Precios publicados en España, un ejemplo con tres herramientas y cuándo no compensa."
     }
   },
   "legal": {
@@ -617,6 +622,11 @@
         "pagina": "guiaOracleAws",
         "q": "Oracle o AWS: ¿qué capa gratuita dura de verdad?",
         "r": "Oracle. No caduca e incluye servidores. La de AWS, en cuentas nuevas, es una prueba de seis meses."
+      },
+      {
+        "pagina": "guiaCoste",
+        "q": "¿Cuánto cuesta migrar a un servidor propio?",
+        "r": "De 250 a 600 € por instalar cada herramienta, más el servidor y su mantenimiento. Por una sola cuota pequeña, no compensa."
       },
       {
         "pagina": "guiaSuscripciones",

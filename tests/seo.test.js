@@ -57,6 +57,12 @@ const PAGINAS = [
     "https://juanko.com/en/guias/aws-azure-oracle",
   ],
   [
+    "guias/cuanto-cuesta-servidor-propio.html",
+    "guiaCoste",
+    "https://juanko.com/guias/cuanto-cuesta-servidor-propio",
+    "https://juanko.com/en/guias/cuanto-cuesta-servidor-propio",
+  ],
+  [
     "guias/alternativas-zapier-intercom-teamviewer.html",
     "guiaSustituir",
     "https://juanko.com/guias/alternativas-zapier-intercom-teamviewer",
